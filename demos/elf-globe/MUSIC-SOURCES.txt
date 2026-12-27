@@ -1,0 +1,1 @@
+Spring and Winter: newly composed original instrumental loops, rendered locally with installed General MIDI virtual instrument sounds (piano, harp, celesta, strings). No third-party musical recording or existing melody used. Only rendered mixed audio is shipped, not instrument sample bank.
