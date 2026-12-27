@@ -1,0 +1,131 @@
+.archive-site #detail.ritual-osmo{background:#fff!important;color:#181818!important;font-family:RefHost,"PingFang SC","Microsoft YaHei",sans-serif}
+.ritual-osmo #detail-content,.ritual-osmo .detail-pad{max-width:none!important;padding:0!important;margin:0!important;width:100%!important}
+.ritual-osmo .case-toolbar{position:sticky;top:0;z-index:30;padding:13px 2.7vw;background:#fff!important;border:0!important;color:#151515!important;display:flex;justify-content:space-between;align-items:center;box-shadow:none}
+.ritual-osmo .case-toolbar button{background:transparent!important;color:#111!important;border:0!important;border-radius:0!important;font-size:12px;padding:6px 8px!important}.ritual-osmo .case-toolbar .case-return{border:1px solid #222!important}.ritual-osmo .case-toolbar small{color:#777!important}.ritual-osmo .ritual-brand{font-size:13px;white-space:nowrap}.ritual-osmo #close-detail{display:none}
+.ritual-osmo .ritual-title{height:calc(100dvh - 58px);min-height:480px;display:flex!important;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:relative;gap:0!important;padding:20px!important;border:0!important;margin:0!important}
+.ritual-osmo .ritual-title .detail-title{font:500 clamp(72px,14vw,210px)/1 RefHost,"Microsoft YaHei",sans-serif!important;letter-spacing:-.075em;color:#141414!important;margin:25px 0!important;text-align:center}
+.ritual-osmo .ritual-kicker{font:12px/1.4 RefMono,monospace;letter-spacing:.08em;color:#777;margin:0 0 13px}
+.ritual-osmo .ritual-subtitle{font-size:14px;letter-spacing:.08em;color:#666}
+.ritual-osmo .ritual-down{position:absolute;bottom:25px;font-size:12px;color:#888}
+.ritual-osmo .ritual-showcase{display:block!important;padding:54px 0 55px!important;margin:0!important;background:#fff;border-top:1px solid #e6e6e6;overflow:hidden;position:relative}
+.ritual-osmo .ritual-show-title{text-align:center}.ritual-osmo .ritual-show-title h2{font-size:clamp(40px,6.4vw,92px);font-weight:500;letter-spacing:-.05em;margin:0 0 12px}
+.ritual-osmo .ritual-drag-hint{color:#777;font-size:12px;margin:12px 0}
+.ritual-osmo .ritual-wheel{height:clamp(380px,58vw,590px);position:relative;overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;outline-offset:-4px}
+.ritual-osmo .ritual-wheel:active{cursor:grabbing}
+.ritual-osmo .ritual-wheel-track{position:absolute;inset:0;overflow:visible}
+.ritual-osmo .ritual-dial{position:absolute;left:50%;top:10px;width:98vw;height:98vw;border:1px dashed #ddd;border-radius:50%;transform:translateX(-50%);pointer-events:none}
+.ritual-osmo .ritual-card{position:absolute;top:32%;left:50%;transform-origin:center center;will-change:transform;box-sizing:border-box;transition:opacity .15s}
+.ritual-osmo .ritual-card .ritual-preview{display:flex!important;flex-direction:column;align-items:stretch;gap:0!important;width:100%!important;border:0!important;background:#1c1c1c!important;border-radius:7px!important;padding:6px 6px 0!important;overflow:hidden;box-shadow:none!important;cursor:pointer;margin:0!important;min-width:0}
+.ritual-osmo .ritual-card img{width:100%!important;height:auto!important;aspect-ratio:16/10!important;object-fit:cover!important;border-radius:3px!important;display:block;pointer-events:none;background:#eee}
+.ritual-osmo .ritual-card span{display:block!important;padding:12px 7px!important;color:#fff!important;background:transparent!important;font-size:12px!important;text-align:left!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ritual-osmo .ritual-wheel-controls{display:flex;align-items:center;justify-content:center;gap:22px;padding-top:10px}
+.ritual-osmo .ritual-wheel-controls button{background:#fff;border:1px solid #222;border-radius:50%;width:38px;height:38px;font-size:19px;cursor:pointer;color:#111}
+.ritual-osmo .ritual-count{font:12px RefMono,monospace;color:#555}
+.ritual-osmo .ritual-site-links,.ritual-osmo .ritual-overview,.ritual-osmo .ritual-extra,.ritual-osmo .ritual-video{max-width:1320px;padding:68px 6vw;margin:0 auto;border-top:1px solid #ddd}
+.ritual-osmo .ritual-site-links h2,.ritual-osmo .ritual-overview h2,.ritual-osmo .ritual-extra h2,.ritual-osmo .ritual-video .section{font:500 clamp(32px,4vw,65px)/1.13 RefHost,"Microsoft YaHei",sans-serif!important;color:#111!important;letter-spacing:-.045em;margin:10px 0 25px!important;border:0!important;padding:0!important}
+.ritual-osmo .ritual-site-links>p:not(.ritual-kicker){max-width:850px;font-size:17px;line-height:1.7;color:#555}
+.ritual-osmo .ritual-two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:36px}.ritual-osmo .ritual-topic{border-top:1px solid #222;padding:20px 0}.ritual-osmo .ritual-topic h3{font-size:42px;font-weight:500;margin:0 0 12px}.ritual-osmo .ritual-topic p{font-size:15px;line-height:1.7;color:#555}
+.ritual-osmo .ritual-entry{display:inline-flex;padding:11px 16px;background:#fff;border:1px solid #222;color:#111;border-radius:30px;text-decoration:none;font-size:13px;margin:7px 5px 0 0;transition:background .2s,color .2s}.ritual-osmo .ritual-entry:hover{background:#151515;color:white}
+.ritual-osmo .ritual-overview .box,.ritual-osmo .ritual-overview .steps li{background:#fff!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:#222!important;padding:8px 0!important}
+.ritual-osmo .ritual-overview .steps li{border-top:1px solid #ddd!important}
+.ritual-osmo .ritual-extra-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.ritual-osmo .ritual-extra-grid .gallery-open{display:flex;flex-direction:column;align-items:stretch;background:none!important;border:0!important;border-radius:0!important;padding:0!important;box-shadow:none!important;overflow:hidden;color:#111!important;cursor:zoom-in}
+.ritual-osmo .ritual-extra-grid img{width:100%;height:250px;object-fit:contain;background:#fafafa;border:0;border-radius:0}
+.ritual-osmo .ritual-extra-grid span{background:none!important;color:#111!important;font-size:12px;padding:10px 0!important}
+.ritual-osmo .ritual-video{text-align:center}.ritual-osmo .ritual-video .videogrid{display:flex;justify-content:center}.ritual-osmo .ritual-video .video-item{width:min(900px,90%);background:#fff!important;border:0!important;border-radius:0!important;color:#111!important;box-shadow:none!important}.ritual-osmo .ritual-video video{width:100%;max-height:65vh;object-fit:contain}
+.ritual-osmo .ritual-end{display:flex;align-items:end;justify-content:space-between;border-top:1px solid #ddd;padding:45px 3vw}.ritual-osmo .ritual-end h2{font-size:clamp(50px,10vw,140px);font-weight:500;letter-spacing:-.05em;margin:0}.ritual-osmo .ritual-end button{background:white;border:1px solid #111;color:#111;padding:12px 18px;cursor:pointer}
+@media(max-width:700px){.ritual-osmo .case-toolbar{padding:7px!important}.ritual-osmo .ritual-brand,.ritual-osmo .case-prevnext{display:none}.ritual-osmo .case-toolbar button{font-size:10px!important;padding:5px!important}.ritual-osmo .ritual-title .detail-title{font-size:clamp(55px,15vw,100px)!important}.ritual-osmo .ritual-wheel{height:360px}.ritual-osmo .ritual-card{top:30%}.ritual-osmo .ritual-two,.ritual-osmo .ritual-extra-grid{grid-template-columns:1fr}.ritual-osmo .ritual-site-links,.ritual-osmo .ritual-overview,.ritual-osmo .ritual-extra,.ritual-osmo .ritual-video{padding:40px 18px}.ritual-osmo .ritual-end{align-items:start;flex-direction:column;gap:18px}}
+/* First three Osmo-inspired sections: radial sample clips and click-to-play reel. */
+.ritual-osmo .ritual-card .ritual-loop{width:100%;aspect-ratio:16/10;object-fit:contain;background:#111;display:block;pointer-events:none;border-radius:3px}
+.ritual-osmo .ritual-card .ritual-still{display:none!important}
+.ritual-osmo .ritual-showcase{padding-bottom:24px!important}.ritual-osmo .ritual-wheel{height:clamp(380px,42vw,590px)}
+.ritual-osmo .ritual-dial{border:0;top:8%;width:96vw;height:96vw;background:repeating-conic-gradient(from 0deg,#d5d5d5 0deg .15deg,transparent .15deg 5deg);mask:radial-gradient(circle,transparent 69.4%,#000 69.4%,#000 70%,transparent 70%);pointer-events:none}
+.ritual-osmo .ritual-video{position:relative;text-align:center;padding:70px 0 95px!important;max-width:none!important;border-top:0!important}
+.ritual-osmo .ritual-video-intro{font:500 clamp(23px,3.6vw,48px)/1.18 RefHost,"Microsoft YaHei",sans-serif!important;max-width:850px;margin:0 auto 65px;letter-spacing:-.04em;padding:0 20px;color:#111}
+.ritual-osmo .ritual-reel{position:relative;display:flex;align-items:center;justify-content:center;gap:clamp(16px,3vw,45px);min-height:330px;overflow:hidden}
+.ritual-osmo .ritual-reel:before{content:"";position:absolute;left:50%;top:50%;width:360px;height:360px;border-radius:50%;transform:translate(-50%,-50%);background:repeating-conic-gradient(from 0deg,#d9d9d9 0deg .2deg,transparent .2deg 5deg);mask:radial-gradient(circle,transparent 68%,#000 68%,#000 70%,transparent 70%);pointer-events:none}
+.ritual-osmo .ritual-reel-word{font:500 clamp(42px,7vw,102px)/1 RefHost,sans-serif;letter-spacing:-.07em;color:#d5d5d5}
+.ritual-osmo .ritual-reel-button{position:relative;z-index:2;display:block;width:min(300px,42vw);aspect-ratio:16/10;padding:0!important;border:0!important;border-radius:4px;overflow:hidden;background:#171717;cursor:pointer;color:white;box-shadow:none;transition:transform .25s}
+.ritual-osmo .ritual-reel-button:hover{transform:scale(1.05)}.ritual-osmo .ritual-reel-poster{width:100%;height:100%;object-fit:cover;display:block;opacity:.75}.ritual-osmo .ritual-reel-cover{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font-size:13px;color:#fff;text-shadow:0 1px 5px #000}
+.ritual-osmo .ritual-reel-modal{width:92vw;max-width:1350px;max-height:94vh;background:#111;color:white;border:0;padding:42px 16px 12px;box-sizing:border-box;overflow:auto}
+.ritual-osmo .ritual-reel-modal::backdrop{background:#000c}.ritual-osmo .ritual-reel-close{position:absolute;top:10px;right:15px;background:#fff;color:#111;border:0;border-radius:20px;padding:7px 14px;cursor:pointer}
+.ritual-osmo .ritual-reel-modal .videogrid{display:flex;justify-content:center}.ritual-osmo .ritual-reel-modal .video-item{width:min(1200px,100%);background:#111!important;color:white!important}.ritual-osmo .ritual-reel-modal video{width:100%;max-height:77vh!important;object-fit:contain}
+
+
+.ritual-osmo .ritual-card .media-resolution{display:none!important}
+.ritual-osmo .ritual-card .ritual-loop{aspect-ratio:16/10!important;height:auto!important;max-width:100%!important;object-fit:cover!important}
+
+.ritual-osmo .ritual-card .ritual-preview{cursor:grab!important}.ritual-osmo .ritual-intro-line{display:block;line-height:1.23}.ritual-osmo .ritual-video-intro{font-size:clamp(23px,3.05vw,47px)!important;max-width:1200px!important}
+
+/* Compact opening, directly into the moving arc. */
+.ritual-osmo .ritual-title{height:clamp(340px,49dvh,520px);min-height:0;justify-content:center;padding:40px 18px 10px!important}
+.ritual-osmo .ritual-title .detail-title{font-size:clamp(76px,11vw,158px)!important;line-height:1;white-space:nowrap;margin:12px 0 24px!important}
+.ritual-osmo .ritual-subtitle{font-size:clamp(12px,1.35vw,20px);letter-spacing:.025em;margin:0;line-height:1.5}
+.ritual-osmo .ritual-title .ritual-down,.ritual-osmo .ritual-title .ritual-kicker,.ritual-osmo .ritual-show-title{display:none!important}
+.ritual-osmo .ritual-showcase{border:0!important;padding-top:0!important}
+.ritual-osmo .ritual-wheel{height:clamp(380px,42vw,560px)}
+.ritual-osmo .ritual-card{top:26%}
+.ritual-osmo .ritual-reel-word:first-child{animation:ritual-play-left 4.2s ease-in-out infinite alternate;will-change:transform}
+.ritual-osmo .ritual-reel-word:last-child{animation:ritual-play-right 4.2s ease-in-out infinite alternate;will-change:transform}
+.ritual-osmo .ritual-reel:hover .ritual-reel-word{color:#999;transition:color .35s}
+@keyframes ritual-play-left{from{transform:translateX(-16px)}to{transform:translateX(12px)}}
+@keyframes ritual-play-right{from{transform:translateX(16px)}to{transform:translateX(-12px)}}
+@media(max-width:700px){.ritual-osmo .ritual-title{height:38dvh;padding:16px!important}.ritual-osmo .ritual-title .detail-title{font-size:clamp(52px,14vw,100px)!important}.ritual-osmo .ritual-wheel{height:360px}.ritual-osmo .ritual-reel-word{font-size:clamp(30px,8vw,54px)}}
+@media(prefers-reduced-motion:reduce){.ritual-osmo .ritual-reel-word{animation:none!important}}
+
+/* Large independent platform previews, five-rite cards, and closing portal. */
+.ritual-osmo .ritual-platforms{max-width:none!important;padding:0!important;margin:0!important;border:0!important}
+.ritual-osmo .ritual-platform{position:relative;text-align:center;padding:90px 0 95px;overflow:hidden;isolation:isolate}
+.ritual-osmo .ritual-platform:before{content:"";position:absolute;width:94vw;height:70vw;max-height:960px;left:50%;bottom:0%;transform:translateX(-50%);border-radius:50%;background:#f5f5f5;z-index:-1}
+.ritual-osmo .ritual-platform-heading{position:relative;display:inline-block;margin:0 auto;text-align:center}
+.ritual-osmo .ritual-platforms .ritual-platform-title{font:500 clamp(70px,10vw,148px)/1.05 RefHost,"Microsoft YaHei",sans-serif!important;color:#171717!important;letter-spacing:-.07em!important;margin:0!important}
+.ritual-osmo .ritual-platform-note{position:absolute;white-space:nowrap;top:10%;left:100%;margin-left:14px;color:#986648;font:12px RefMono,monospace;transform:rotate(-6deg)}
+.ritual-osmo .ritual-platform-desc{max-width:660px!important;color:#333!important;font-size:clamp(15px,1.4vw,20px)!important;line-height:1.65!important;margin:36px auto 65px!important;padding:0 20px}
+.ritual-osmo .ritual-platform-visual{width:min(78vw,1280px);margin:0 auto;position:relative}
+.ritual-osmo .ritual-platform-stack{position:relative;aspect-ratio:2.05;border:5px solid #181818;border-radius:11px;overflow:hidden;background:#181818;box-shadow:0 18px 48px #00000014}
+.ritual-osmo .ritual-platform-img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;background:#fff;opacity:0;transition:opacity .65s ease}
+.ritual-osmo .ritual-platform-img.active{opacity:1}
+.ritual-osmo .ritual-platform-dots{display:flex;gap:8px;justify-content:center;margin:18px auto 0}.ritual-osmo .ritual-platform-dots button{border:0;background:#bbb;width:6px;height:6px;border-radius:50%;padding:0;cursor:pointer}.ritual-osmo .ritual-platform-dots button.active{background:#171717}
+.ritual-osmo .ritual-platform-action{padding:40px 20px 0;text-align:center}.ritual-osmo .ritual-platform-action p{font-size:18px;line-height:1.6;color:#222;margin:0 auto 27px}
+.ritual-osmo .ritual-platform-button{display:inline-block;text-decoration:none;background:#653afd;color:#fff!important;border-radius:40px;padding:13px 24px;font-size:16px;transition:transform .2s,background .2s}.ritual-osmo .ritual-platform-button:hover{transform:translateY(-3px);background:#4720d8}
+.ritual-osmo .ritual-five{padding:90px 0 85px;background:#fff;overflow:hidden;border-top:1px solid #e8e8e8}
+.ritual-osmo .ritual-five-head{text-align:center;padding:0 20px 45px}.ritual-osmo .ritual-five-head h2{font-size:clamp(60px,8vw,113px);font-weight:500;letter-spacing:-.07em;margin:0 0 15px}.ritual-osmo .ritual-five-head>p:last-child{font-size:16px;color:#555}
+.ritual-osmo .ritual-five-rail{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:10px max(4vw,20px) 20px;background:#fff}.ritual-osmo .ritual-five-rail::-webkit-scrollbar{display:none}
+.ritual-osmo .ritual-five-card{flex:0 0 min(36vw,490px);min-width:265px;scroll-snap-align:center;position:relative;overflow:hidden;text-decoration:none!important;border-radius:15px;background:#191919;color:#fff!important;display:flex;flex-direction:column;min-height:370px;transition:transform .25s}
+.ritual-osmo .ritual-five-card:hover{transform:translateY(-8px)}
+.ritual-osmo .ritual-five-image{width:100%;aspect-ratio:1.6;object-fit:cover;display:block;transform:scale(1.001);transition:transform .4s}.ritual-osmo .ritual-five-card:hover .ritual-five-image{transform:scale(1.035)}
+.ritual-osmo .ritual-five-copy{padding:22px 24px 24px;position:relative}.ritual-osmo .ritual-five-role{font-size:12px;color:#ccc;margin:0 0 4px}.ritual-osmo .ritual-five-copy h3{font:500 clamp(34px,4vw,51px)/1.1 RefHost,"Microsoft YaHei",sans-serif;color:#fff;margin:0 0 9px}.ritual-osmo .ritual-five-en{font:12px RefMono,monospace;color:#c8c8c8}.ritual-osmo .ritual-five-arrow{position:absolute;bottom:24px;right:24px;font-size:33px;color:#fff}
+.ritual-osmo .ritual-five-controls{display:flex;justify-content:center;gap:12px;padding-top:20px}.ritual-osmo .ritual-five-controls button{width:46px;height:46px;font-size:23px;background:#fff;border:1px solid #222;border-radius:50%;cursor:pointer;color:#111}.ritual-osmo .ritual-five-controls button:hover{background:#222;color:#fff}
+.ritual-osmo .ritual-overview{padding:80px 6vw!important;text-align:left}.ritual-osmo .ritual-production-title{font:500 clamp(40px,6vw,82px)/1.12 RefHost,"Microsoft YaHei",sans-serif;color:#111;letter-spacing:-.05em;text-align:center;max-width:1000px;margin:8px auto 25px}
+.ritual-osmo .ritual-production-lead{font-size:18px;line-height:1.8;color:#555;max-width:800px;text-align:center;margin:0 auto 45px}.ritual-osmo .ritual-overview .detail-info{margin-top:36px}
+.ritual-osmo .ritual-optional{margin-top:25px;border-top:1px solid #ddd;padding-top:18px}.ritual-osmo .ritual-optional summary{cursor:pointer;font-size:15px;color:#333;padding:9px 0}
+.ritual-osmo .ritual-end{justify-content:center;align-items:center;flex-direction:column;text-align:center;padding:95px 3vw!important;gap:20px;background:#fff}
+.ritual-osmo .ritual-end h2{font-size:clamp(65px,12vw,170px);margin-bottom:8px;color:#111}.ritual-osmo .ritual-end .ritual-platform-button{font-size:16px}.ritual-osmo .ritual-end button{font:13px RefHost,sans-serif;background:transparent;border:0;color:#555;padding:10px}
+@media(max-width:700px){.ritual-osmo .ritual-platform{padding:50px 0}.ritual-osmo .ritual-platform-note{position:static;margin:8px 0;display:block;transform:none}.ritual-osmo .ritual-platform-visual{width:94%}.ritual-osmo .ritual-platform-desc{margin:20px auto 30px!important}.ritual-osmo .ritual-platforms .ritual-platform-title{font-size:64px!important}.ritual-osmo .ritual-five-card{flex-basis:78vw;min-height:0}.ritual-osmo .ritual-five{padding:55px 0}.ritual-osmo .ritual-overview{padding:45px 18px!important}}
+
+/* The five rites: large portrait cards on a curved track, direct drag with inertia. */
+.ritual-osmo .ritual-five-rail{position:relative;display:block;height:clamp(490px,51vw,735px);overflow:hidden!important;padding:0!important;scroll-snap-type:none!important;touch-action:pan-y;cursor:grab;user-select:none}
+.ritual-osmo .ritual-five-rail:active{cursor:grabbing}
+.ritual-osmo .ritual-five-rail:before{content:"";position:absolute;width:184vw;height:184vw;left:50%;top:24%;transform:translateX(-50%);border-radius:50%;background:repeating-conic-gradient(from 0deg,#ddd 0deg .12deg,transparent .12deg 1.8deg);mask:radial-gradient(circle,transparent 69.7%,#000 69.7%,#000 70%,transparent 70%);pointer-events:none}
+.ritual-osmo .ritual-five-card{position:absolute;top:44%;left:50%;min-width:0!important;flex:none!important;width:min(440px,34vw);height:clamp(380px,43vw,575px);min-height:0!important;transform-origin:center center;will-change:transform;display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;background:#191919!important;text-decoration:none!important;border-radius:13px;overflow:hidden;transition:opacity .12s!important;cursor:grab}
+.ritual-osmo .ritual-five-card .ritual-five-copy{padding:34px 22px 12px;text-align:center;flex:0 0 auto}
+.ritual-osmo .ritual-five-copy h3{font-size:clamp(44px,5vw,72px);font-weight:500;line-height:1.05;margin:26px 0 12px}
+.ritual-osmo .ritual-five-role{display:inline-block;padding:4px 7px;background:#303030;border-radius:4px;font-size:10px;letter-spacing:.05em;margin:0}
+.ritual-osmo .ritual-five-en{font:12px RefMono,monospace;letter-spacing:.08em;color:#bdbdbd}
+.ritual-osmo .ritual-five-image{width:100%;height:52%;object-fit:cover;margin-top:auto;border-radius:0;pointer-events:none}
+.ritual-osmo .ritual-five-arrow{position:static;display:block;margin-top:18px;font-size:24px}
+.ritual-osmo .ritual-five-controls{padding-top:12px}
+.ritual-osmo .ritual-five-drag-hint{font-size:12px;color:#888;letter-spacing:.04em}
+.ritual-osmo .ritual-production-title{font-size:clamp(36px,5.35vw,75px)!important;max-width:none!important}
+.ritual-osmo .ritual-production-title span{display:block}
+@media(max-width:700px){.ritual-osmo .ritual-five-rail{height:480px}.ritual-osmo .ritual-five-card{height:350px}.ritual-osmo .ritual-five-card .ritual-five-copy{padding:20px 15px 10px}.ritual-osmo .ritual-five-copy h3{font-size:48px;margin:16px 0 8px}.ritual-osmo .ritual-five-arrow{margin-top:8px}.ritual-osmo .ritual-production-title{font-size:clamp(26px,6vw,42px)!important}}
+
+/* Sliding segmented tabs linked to the curved five-rite cards. */
+.ritual-osmo .ritual-five-head{padding-bottom:22px!important}
+.ritual-osmo .ritual-five-tabs{position:relative;display:grid;grid-template-columns:repeat(5,1fr);width:min(480px,86vw);margin:0 auto 24px;border-radius:24px;overflow:hidden;background:#eee;isolation:isolate}
+.ritual-osmo .ritual-five-highlight{position:absolute;left:0;top:0;height:100%;width:20%;border-radius:24px;background:#1b1b1b;z-index:-1;transition:transform .40s cubic-bezier(.22,.8,.18,1)}
+.ritual-osmo .ritual-five-tab{border:0!important;border-radius:24px;background:transparent!important;padding:13px 5px;color:#151515;font-size:14px;cursor:pointer;white-space:nowrap;transition:color .24s}
+.ritual-osmo .ritual-five-tab.active{color:white!important}
+.ritual-osmo .ritual-five-rail,.ritual-osmo .ritual-five-rail *{cursor:grab!important;user-select:none;-webkit-user-drag:none}
+.ritual-osmo .ritual-five-rail.grabbing,.ritual-osmo .ritual-five-rail.grabbing *{cursor:grabbing!important}
+@media(prefers-reduced-motion:reduce){.ritual-osmo .ritual-five-highlight{transition:none}}

@@ -1,0 +1,130 @@
+/* PaperDrops-inspired original editorial case design, scoped to Fish Lantern Village. */
+.archive-site #detail.paper-fish{background:#fff!important;color:#0f0e0c!important;--paper:#fff;--ink:#0f0e0c;--line:#e1e1e1}
+.archive-site #detail.paper-fish::backdrop{background:#fff}
+.paper-fish #detail-content{max-width:none;width:100%;padding:0}
+.archive-site #detail.paper-fish .detail-pad{max-width:none;width:100%;padding:0;margin:0;overflow:hidden}
+.paper-fish .case-toolbar{position:sticky;top:0;z-index:12;background:#fff!important;border-color:#ddd!important;padding:11px 4.5vw;backdrop-filter:none}
+.paper-fish .case-toolbar button{background:none!important;border:0!important;border-radius:0!important;color:#0f0e0c!important;padding:8px 10px!important;font-size:12px!important}
+.paper-fish .case-toolbar .case-return{background:#0f0e0c!important;color:white!important;padding:10px 16px!important}
+.paper-fish .case-toolbar small{color:#454545!important}
+.paper-fish #close-detail{background:#0f0e0c!important;color:#fff!important;border:0!important;box-shadow:none}
+.paper-fish .paper-hero{min-height:clamp(460px,74svh,800px);display:grid!important;grid-template-columns:1fr;grid-template-rows:auto 1fr auto;align-items:center;padding:28px 4.5vw 40px!important;margin:0;border:none!important;position:relative;isolation:isolate;background:#fff}
+.paper-fish .paper-hero:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at var(--px,50%) var(--py,50%),#eee 0%,#f9f9f9 15%,transparent 36%);opacity:var(--crease,0);transition:opacity .65s ease}
+.paper-hero .paper-eyebrow,.paper-mono{font:600 11px/1.4 Arial,sans-serif;letter-spacing:.15em;color:#626262}
+.paper-fish .paper-hero .paper-wordmark{display:flex;align-items:center;justify-content:center;gap:clamp(9px,1.5vw,25px);position:relative}
+.paper-fish .paper-hero .paper-symbol{width:clamp(56px,13vw,210px);height:clamp(53px,11vw,180px);border:0;background:#0f0e0c;display:grid;place-items:center;cursor:pointer;flex-shrink:0;transition:transform .3s cubic-bezier(.2,.65,.2,1)}
+.paper-fish .paper-hero .paper-symbol:hover{transform:scale(1.06)}.paper-symbol span{font:600 24px Arial;color:#fff;opacity:0;transition:opacity .2s}.paper-symbol:hover span{opacity:1}
+.paper-fish .paper-hero .detail-title{font-size:clamp(65px,11.8vw,185px)!important;line-height:.94!important;font-weight:850!important;letter-spacing:-.075em!important;margin:0!important;color:#0f0e0c!important;white-space:nowrap}
+.paper-hero .paper-bottom{display:flex;justify-content:space-between;align-items:end;gap:20px;border-top:1px solid var(--line);padding-top:16px}
+.paper-hero .paper-bottom p{font-size:13px;color:#444;margin:0;line-height:1.7}.paper-hero .paper-bottom button{font-size:13px;background:none;border:0;cursor:pointer;color:#111;padding:8px 0}
+.paper-fish .paper-feature{padding:54px 4.5vw 76px;background:#0f0e0c;color:white;position:relative;overflow:hidden}
+.paper-fish .paper-feature:after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:31px;background:#fff;clip-path:polygon(0 76%,2% 44%,4% 58%,6% 27%,8% 44%,11% 19%,14% 48%,17% 33%,19% 64%,22% 40%,25% 68%,28% 35%,31% 43%,34% 24%,36% 35%,39% 7%,41% 35%,44% 55%,46% 30%,50% 56%,53% 40%,56% 60%,58% 35%,61% 49%,64% 17%,67% 51%,70% 29%,72% 68%,75% 40%,78% 50%,80% 21%,83% 55%,86% 39%,89% 58%,91% 35%,94% 55%,97% 24%,100% 55%,100% 100%,0 100%);pointer-events:none}
+.paper-fish .paper-feature .paper-mono{color:#bdbdbd}
+.paper-fish .paper-feature h3.section{font-size:clamp(39px,6.8vw,95px)!important;line-height:1.03;font-weight:700;letter-spacing:-.065em;color:#fff!important;border:0!important;margin:10px 0 36px!important;padding:0!important}
+.paper-fish .gallery{display:grid!important;grid-template-columns:1.12fr .88fr!important;gap:24px 26px!important;margin:0!important}
+.paper-fish .gallery button{border:0!important;background:transparent!important;color:#fff!important;padding:0!important;box-shadow:none!important;border-radius:0!important;overflow:hidden;display:flex;flex-direction:column;position:relative;text-align:left}
+.paper-fish .gallery button:nth-child(2n){margin-top:67px}
+.paper-fish .gallery button img{width:100%;height:auto!important;aspect-ratio:16/10!important;object-fit:contain!important;background:#171717!important;border-radius:0!important;transform-origin:var(--lx,50%) var(--ly,50%);transition:transform .45s cubic-bezier(.2,.75,.2,1)}
+.paper-fish .gallery button:hover img{transform:scale(1.06)}
+.paper-fish .gallery button span{width:100%;color:#fff!important;background:#0f0e0c!important;padding:12px 0!important;font-size:13px;position:relative;display:flex;justify-content:space-between}
+.paper-fish .gallery button span:after{content:"+";font-size:17px;font-weight:400}
+.paper-fish .paper-story,.paper-fish .paper-interact,.paper-fish .paper-motion{padding:clamp(46px,7vw,100px) 4.5vw;background:#fff;position:relative}
+.paper-story .paper-story-head{display:grid;grid-template-columns:1.05fr .95fr;border-bottom:1px solid #ccc;padding-bottom:27px;gap:40px;align-items:start}
+.paper-story .paper-story-head h3,.paper-fish .paper-interact>.paper-title,.paper-fish .paper-motion h3.section{font-size:clamp(37px,5.1vw,76px)!important;line-height:1.04;margin:10px 0;letter-spacing:-.065em;color:#0f0e0c!important;font-weight:750}
+.paper-story .paper-story-head .lead{font-size:clamp(15px,1.5vw,21px)!important;line-height:1.65!important;color:#292929!important;margin:13px 0 0}
+.paper-fish .detail-info{grid-template-columns:1.05fr .95fr!important;gap:40px;margin:0!important;border-bottom:1px solid #ccc;padding:24px 0!important}
+.paper-fish .detail-info .box,.paper-fish .steps li{background:transparent!important;border:0!important;padding:0!important;border-radius:0!important;box-shadow:none!important;color:#171717!important}
+.paper-fish .box h3,.paper-fish .steps b{color:#111!important;font-size:15px!important;margin:0 0 12px!important}
+.paper-fish .box p,.paper-fish .steps li{color:#333!important;font-size:14px!important;line-height:1.8!important}
+.paper-fish .paper-story h3.section{font-size:29px!important;color:#111!important;border:0!important;margin:32px 0 16px!important;padding:0!important}
+.paper-fish .steps{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:32px!important;margin:0!important}
+.paper-fish .steps li{border-top:1px solid #bbb!important;padding-top:15px!important}
+.paper-fish .paper-interact{border-top:1px solid #ddd;padding-top:50px;padding-bottom:60px}
+.paper-fish .experience{border:0!important;border-radius:0!important;background:#fff!important;color:#111!important;box-shadow:none!important;padding:0!important;margin:0!important}
+.paper-fish .xp-heading h3{font-size:clamp(25px,3vw,44px)!important;color:#111!important}.paper-fish .xp-desc,.paper-fish .xp-caption,.paper-fish .xp-controls label{color:#444!important}
+.paper-fish .detail-pad .kicker{color:#616161!important}.paper-fish .xp-badge,.paper-fish .xp-btn.active{background:#111!important;color:#fff!important;border-color:#111!important}
+.paper-fish .xp-btn,.paper-fish .xp-controls select{background:#fff!important;color:#111!important;border-color:#bcbcbc!important;border-radius:0!important}
+.paper-fish .xp-stage{background:#0f0e0c!important;border:0!important;min-height:unset!important;border-radius:0!important}
+.paper-fish .xp-stage img{object-fit:contain!important}
+.paper-fish .xp-stage .xp-caption{color:#fff!important;background:#0f0e0cc9!important}
+.paper-fish .paper-motion{background:#0f0e0c;color:#fff;padding-top:64px}
+.paper-fish .paper-motion h3.section{color:white!important;border:0!important;padding:0!important;margin:10px 0 32px!important}
+.paper-fish .paper-motion .paper-mono{color:#bdbdbd}
+.paper-fish .videogrid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:30px!important;margin:0!important}
+.paper-fish .video-item{border:0!important;background:transparent!important;color:#fff!important;padding:0!important;border-radius:0!important;overflow:hidden}
+.paper-fish .video-item:first-child{grid-column:1/-1}.paper-fish .video-item video{width:100%;max-height:unset!important;border-radius:0!important;background:#000}
+.paper-fish .video-item p{color:#fff!important;padding:10px 0!important;font-size:13px}
+.paper-fish .paper-end{padding:35px 4.5vw;background:#fff;border-top:1px solid #ddd;display:flex;justify-content:space-between;align-items:center;gap:15px}
+.paper-fish .paper-end button{background:#111;color:#fff;border:0;padding:12px 18px;cursor:pointer}
+@media(max-width:700px){.paper-fish .paper-hero{min-height:62svh;padding-inline:6vw!important}.paper-fish .paper-hero .detail-title{font-size:clamp(45px,12vw,85px)!important}.paper-fish .paper-hero .paper-symbol{width:12vw;height:10vw}.paper-fish .paper-hero .paper-wordmark{gap:7px}.paper-fish .case-toolbar{padding:8px 2vw!important}.paper-fish .case-toolbar button{font-size:10px!important;padding:5px!important}.paper-fish .case-prevnext small{display:none}.paper-fish .gallery{grid-template-columns:1fr!important;gap:22px!important}.paper-fish .gallery button:nth-child(2n){margin-top:0}.paper-story .paper-story-head,.paper-fish .detail-info,.paper-fish .steps,.paper-fish .videogrid{grid-template-columns:1fr!important;gap:20px!important}.paper-fish .paper-feature{padding-top:40px}.paper-hero .paper-bottom p{font-size:11px}.paper-fish .paper-feature h3.section{font-size:45px!important}}
+@media(prefers-reduced-motion:reduce){.paper-fish *{transition:none!important}.paper-fish .gallery button:hover img{transform:none!important}.paper-fish .paper-hero:after{display:none}}
+
+.paper-symbol-slot{width:clamp(56px,13vw,210px);height:clamp(53px,11vw,180px);display:block;flex-shrink:0;position:relative;z-index:2}.paper-fish .paper-hero .paper-symbol{width:100%;height:100%;transform-origin:top left}.paper-fish .paper-hero .paper-wordmark{isolation:isolate}.paper-fish .paper-feature,.paper-fish .paper-story,.paper-fish .paper-interact,.paper-fish .paper-motion{scroll-margin-top:60px}.paper-fish .gallery button img{aspect-ratio:16/9!important}.paper-fish .xp-heading .kicker{display:none}@media(max-width:700px){.paper-symbol-slot{width:12vw;height:10vw}}
+
+/* Fish case: the long, sticky reveal replaces the immediately-visible black section. */
+.paper-fish .detail-pad{overflow:clip!important}
+.paper-fish .paper-reveal-track{height:calc(100svh + 72svh);position:relative;overflow:visible;background:#fff}
+.paper-fish .paper-reveal-track .paper-hero{position:sticky;top:58px;height:calc(100svh - 58px);min-height:0!important;max-height:none;overflow:hidden;isolation:isolate;box-sizing:border-box}
+.paper-fish .paper-hero .paper-symbol{transition:opacity .15s;visibility:visible;transform:none}
+.paper-fish .paper-morph{position:absolute;z-index:5;pointer-events:none;background:#0f0e0c;visibility:hidden;overflow:hidden;will-change:left,top,width,height}
+.paper-fish .paper-morph-label{position:absolute;left:4.5vw;bottom:13%;color:#fff;font-size:clamp(30px,6vw,88px);line-height:1;font-weight:700;letter-spacing:-.055em;opacity:0;white-space:nowrap}
+.paper-fish .paper-hero:after{display:none!important}
+.paper-grain{position:fixed;inset:0;z-index:40;pointer-events:none;mix-blend-mode:multiply;opacity:0;transition:opacity .45s;filter:grayscale(1);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.73' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.64'/%3E%3C/svg%3E");background-size:150px 150px;mask-image:radial-gradient(ellipse 270px 205px at var(--grain-x,50%) var(--grain-y,50%),#000 0%,#000b 35%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse 270px 205px at var(--grain-x,50%) var(--grain-y,50%),#000 0%,#000b 35%,transparent 100%)}
+.paper-grain.live{opacity:.38}
+.paper-fish .paper-feature{padding-bottom:125px!important;overflow:hidden}
+.paper-fish .paper-feature:after{display:none!important}
+.paper-fish .paper-wave-edge{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:92px;display:block;z-index:2;pointer-events:none}
+.paper-fish .paper-wave-edge path{fill:#fff}
+.paper-fish .paper-strip{background:#fff;padding:0 0 30px;overflow:hidden}
+.paper-fish .paper-strip-label{display:flex;align-items:center;justify-content:space-between;padding:0 4.5vw 18px;color:#333;font-size:11px;letter-spacing:.08em}
+.paper-fish .paper-row{display:flex;gap:16px;width:max-content;margin:0 0 16px;will-change:transform}
+.paper-fish .paper-row button{width:44vw;flex:0 0 44vw;border:0;padding:0;background:#fff;cursor:pointer;position:relative;overflow:hidden}
+.paper-fish .paper-row img{width:100%;height:auto;aspect-ratio:16/9;display:block;object-fit:cover;transform:scale(1.001);transition:transform .4s cubic-bezier(.2,.65,.3,1);transform-origin:var(--lx,50%) var(--ly,50%)}
+.paper-fish .paper-row button:hover img{transform:scale(1.07)}
+.paper-fish .paper-row button span{position:absolute;left:0;bottom:0;right:0;padding:8px 12px;font-size:11px;color:white;background:#0007;opacity:0;transition:opacity .2s;text-align:left}
+.paper-fish .paper-row button:hover span,.paper-fish .paper-row button:focus-visible span{opacity:1}
+.paper-fish .paper-line-wrap{height:84px;padding:0 4.5vw;background:#fff;cursor:crosshair}
+.paper-fish .paper-react-line{width:100%;height:100%;display:block;overflow:visible}
+.paper-fish .paper-react-line path{fill:none;stroke:#111;stroke-width:1.4;vector-effect:non-scaling-stroke}
+.paper-fish .paper-interact{border-top:0!important}
+@media(max-width:700px){.paper-fish .paper-reveal-track{height:calc(100svh + 48svh)}.paper-fish .paper-reveal-track .paper-hero{top:58px}.paper-fish .paper-feature{padding-bottom:98px!important}.paper-fish .paper-wave-edge{height:65px}.paper-fish .paper-row{gap:9px;margin-bottom:9px}.paper-fish .paper-row button{width:44vw;flex-basis:44vw}.paper-fish .paper-line-wrap{height:58px}.paper-grain{display:none}}
+@media(prefers-reduced-motion:reduce){.paper-fish .paper-reveal-track{height:auto}.paper-fish .paper-reveal-track .paper-hero{position:relative;top:0;height:auto;min-height:62svh!important}.paper-grain,.paper-morph{display:none!important}.paper-fish .paper-row{transform:none!important}}
+.archive-site.comfort .paper-grain,.archive-site.comfort .paper-morph{display:none!important}
+
+/* Round 3: moving headline, Apache paper warp dividers, compact film viewer. */
+.paper-grain{background-size:210px 210px;mask-image:radial-gradient(ellipse 360px 255px at var(--grain-x,50%) var(--grain-y,50%),#000 0%,#000d 40%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse 360px 255px at var(--grain-x,50%) var(--grain-y,50%),#000 0%,#000d 40%,transparent 100%);filter:grayscale(1) contrast(1.6)}
+.paper-grain.live{opacity:.68}
+.paper-fish .paper-feature{padding-bottom:158px!important}
+.paper-fish .paper-warp-edge{position:absolute;bottom:-1px;left:0;width:100%;height:142px;z-index:3;pointer-events:none}
+.paper-fish .paper-warp-line{display:block;width:100%;height:100%;pointer-events:none}
+.paper-fish .paper-line-wrap{height:108px;padding-inline:0;cursor:crosshair;overflow:hidden}
+.paper-fish .paper-ticker{overflow:hidden;margin:17px -4.5vw 30px;position:relative}
+.paper-fish .ticker-flow{width:max-content;white-space:nowrap;display:flex;gap:0;animation:paperTicker 24s linear infinite;will-change:transform}
+.paper-fish .ticker-part{display:flex;gap:46px;align-items:center;padding-right:46px;font-size:clamp(45px,6.8vw,96px);font-weight:700;letter-spacing:-.07em;color:#fff;line-height:1.1}
+.paper-fish .ticker-dot{font-size:24px;letter-spacing:0}
+.paper-fish .paper-ticker h3.section{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)}
+@keyframes paperTicker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.paper-fish .paper-motion{background:#fff!important;color:#0f0e0c!important;border-top:1px solid #ccc;padding-top:55px;padding-bottom:55px}
+.paper-fish .paper-motion h3.section{color:#0f0e0c!important;margin-bottom:35px!important}
+.paper-fish .paper-motion .paper-mono{color:#626262!important}
+.paper-fish .paper-motion .videogrid{display:grid!important;grid-template-columns:minmax(0,1.3fr) minmax(260px,.7fr)!important;gap:35px!important;align-items:center;overflow:hidden}
+.paper-fish .film-media{position:relative;min-width:0;overflow:hidden;background:#111}
+.paper-fish .film-media video{width:100%;display:block;aspect-ratio:16/9;object-fit:contain;background:#111}
+.paper-fish .film-panel{display:flex;flex-direction:column;gap:20px;min-width:0;padding:10px 0}
+.paper-fish .film-panel h4{font-size:clamp(29px,4.1vw,61px);letter-spacing:-.06em;line-height:1.08;font-weight:700;margin:0}
+.paper-fish .film-panel p{font-size:17px;line-height:1.75;margin:0;color:#444}
+.paper-fish .film-count{font:600 12px Arial;letter-spacing:.13em;color:#666}
+.paper-fish .film-controls{margin-top:22px;display:flex;justify-content:space-between;gap:15px;align-items:center}
+.paper-fish .film-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.paper-fish .film-tabs button,.paper-fish .film-arrows button{font:500 12px Arial,sans-serif;background:#fff;border:1px solid #bbb;cursor:pointer;color:#111;padding:10px 15px;border-radius:0}
+.paper-fish .film-tabs button.active{background:#111;color:#fff;border-color:#111}
+.paper-fish .film-arrows{display:flex;gap:6px}
+.paper-fish .paper-end{display:flex;flex-direction:column;align-items:stretch;padding:38px 4.5vw 22px;background:#fff;gap:32px;border-top:0;overflow:hidden}
+.paper-end .paper-end-info{display:flex;align-items:flex-start;justify-content:space-between;gap:25px;padding-bottom:22px;border-bottom:1px solid #ccc}
+.paper-end .paper-end-name{font-size:clamp(82px,19vw,285px);font-weight:850;line-height:.92;letter-spacing:-.09em;color:#0f0e0c;text-align:center;white-space:nowrap;margin:0}
+.paper-end .paper-end-small{font:600 11px Arial,sans-serif;letter-spacing:.12em;color:#666;margin-top:15px}
+.paper-fish .paper-end .paper-end-info button{margin-left:auto}
+@media(max-width:700px){.paper-fish .paper-motion .videogrid{grid-template-columns:1fr!important;gap:12px!important}.paper-fish .film-panel h4{font-size:31px}.paper-fish .film-panel p{font-size:14px}.paper-fish .film-controls{flex-wrap:wrap}.paper-fish .paper-warp-edge{height:95px}.paper-fish .paper-feature{padding-bottom:110px!important}.paper-fish .paper-line-wrap{height:75px}}
+@media(prefers-reduced-motion:reduce){.paper-fish .ticker-flow{animation:none!important}.paper-fish .paper-grain{display:none!important}}
+
+.paper-fish .paper-react-line path{stroke-linejoin:round;stroke-linecap:round;stroke-width:1.3;vector-effect:non-scaling-stroke}

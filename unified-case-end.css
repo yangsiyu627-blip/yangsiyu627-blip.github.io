@@ -1,0 +1,13 @@
+
+#detail .unified-case-end{position:relative!important;inset:auto!important;transform:none!important;z-index:5!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important;width:100%!important;min-height:clamp(420px,68dvh,680px)!important;padding:32px 6vw 22px!important;margin:0!important;gap:20px!important;box-sizing:border-box!important;background:#fff!important;color:#151515!important;border-top:1px solid #222!important;text-align:center!important}
+#detail .unified-case-end .unified-end-top,#detail .unified-case-end .unified-end-bottom{display:flex;justify-content:space-between;align-items:center;gap:18px;color:#555;font:11px/1.4 Arial,sans-serif;letter-spacing:.13em}
+#detail .unified-case-end .unified-end-title{margin:auto 0;text-align:center}
+#detail .unified-case-end .unified-end-title p{font:12px/1.5 Arial,sans-serif;color:#555;letter-spacing:.17em;margin:0 0 17px}
+#detail .unified-case-end .unified-end-title h2{font:500 clamp(45px,10vw,155px)/1.04 "Microsoft YaHei",Arial,sans-serif;letter-spacing:-.045em;color:#151515!important;background:transparent!important;margin:0!important;white-space:nowrap}
+#detail .unified-case-end.unified-long .unified-end-title h2{font-size:clamp(29px,6.4vw,98px)}
+#detail .unified-case-end .unified-end-actions{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:13px;margin:0 auto 25px}
+#detail .unified-case-end .unified-end-actions button,#detail .unified-case-end .unified-end-actions a{display:inline-flex!important;align-items:center;justify-content:center;font:14px/1.4 Arial,"Microsoft YaHei",sans-serif!important;background:#fff!important;color:#151515!important;border:1px solid #222!important;border-radius:25px!important;padding:12px 22px!important;text-decoration:none!important;cursor:pointer;white-space:nowrap}
+#detail .unified-case-end .unified-end-actions button:hover,#detail .unified-case-end .unified-end-actions a:hover{background:#171717!important;color:#fff!important}
+#detail .unified-old-mark{display:none!important}
+#detail .ref-footer-inner{padding-bottom:4vw}
+@media(max-width:700px){#detail .unified-case-end{min-height:45dvh!important;padding:22px 4vw!important}#detail .unified-case-end .unified-end-title h2{font-size:12vw;white-space:normal}#detail .unified-case-end.unified-long .unified-end-title h2{font-size:7.8vw}#detail .unified-case-end .unified-end-actions button,#detail .unified-case-end .unified-end-actions a{font-size:12px!important;padding:10px 14px!important}}
