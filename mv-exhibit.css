@@ -78,3 +78,5 @@
 @media(prefers-reduced-motion:reduce){.mv-rot-item{transform:none!important}.mv-rot-mark{display:none}.mv-rot-wrap{margin-bottom:10px}}
 
 .mv-orbit-center .mv-cast-portrait{max-width:none!important;width:300%;height:auto;left:0;top:0;object-fit:contain;object-position:left top;clip-path:none;pointer-events:none}
+
+#detail.mv-ready .mv-role-right{align-items:center}#detail.mv-ready .mv-role-right>span{align-self:center;text-align:center}#detail.mv-ready .mv-role-right .mv-char-image{width:90%;max-width:100%;flex-shrink:0}@media(max-width:800px){#detail.mv-ready .mv-role-right .mv-char-image{width:96%}}
