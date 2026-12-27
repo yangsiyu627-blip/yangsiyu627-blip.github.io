@@ -1,0 +1,196 @@
+/* ══════════ 渐变地形动效 · 五服(凶礼) · 纸墨金暗底 + 色卡配色 ══════════
+   基于 Codrops Gradient Topography Animation，交互逻辑不变；
+   配色用「色卡」方块色，字体宋体，二级界面左文右图。 */
+article,aside,details,figcaption,figure,footer,header,hgroup,main,nav,section,summary{display:block;}audio,canvas,video{display:inline-block;}audio:not([controls]){display:none;height:0;}[hidden]{display:none;}html{font-family:sans-serif;-ms-text-size-adjust:100%;-webkit-text-size-adjust:100%;}body{margin:0;}a:focus{outline:thin dotted;}a:active,a:hover{outline:0;}h1{font-size:2em;margin:0.67em 0;}b,strong{font-weight:bold;}hr{box-sizing:content-box;height:0;}code,kbd,pre,samp{font-family:monospace,serif;font-size:1em;}pre{white-space:pre-wrap;}small{font-size:80%;}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline;}sup{top:-0.5em;}sub{bottom:-0.25em;}img{border:0;}svg:not(:root){overflow:hidden;}figure{margin:0;}button,input,select,textarea{font-family:inherit;font-size:100%;margin:0;}button,input{line-height:normal;}button{text-transform:none;cursor:pointer;}
+*,
+*::after,
+*::before { box-sizing: border-box; }
+
+html { background: #0b0a08; }
+
+body {
+  font-family: "Songti SC", "STSong", "SimSun", "Noto Serif SC", serif;
+  min-height: 100vh;
+  color: #e6d9b4;
+  color: var(--color-text);
+  background-color: #0b0a08;
+  background-color: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 暗底 + 米白文字（背景色保持不变） */
+.demo-1 {
+  --color-text: #e6d9b4;
+  --color-bg: #0b0a08;
+  --color-link: #e6d9b4;
+  --color-link-hover: #d9b877;
+  --color-info: #8a7a5a;
+  --color-menu: #e6d9b4;
+  --color-menu-hover: #ffffff;
+  --color-title: #f5efe2;
+  --color-subtitle: #b9ad8f;
+  --color-deco: #16120c;
+}
+
+/* 淡入 */
+.js body { opacity: 0; transition: opacity 0.3s; }
+.js body.render { opacity: 1; }
+
+a { text-decoration: none; color: var(--color-link); outline: none; }
+a:hover, a:focus { color: var(--color-link-hover); outline: none; }
+
+.hidden { position: absolute; overflow: hidden; width: 0; height: 0; pointer-events: none; }
+
+.icon { display: block; width: 1.5em; height: 1.5em; margin: 0 auto; fill: currentColor; }
+
+main { position: relative; width: 100%; }
+
+.content {
+  position: relative; display: flex; justify-content: center; align-items: center;
+  margin: 0 auto; min-height: 100vh;
+}
+
+.content--reveal {
+  position: absolute; z-index: 1001; top: 0; left: 0;
+  width: 100%; height: 100vh; pointer-events: none;
+}
+
+/* 二级界面：左文右图 */
+.content__inner {
+  position: absolute; left: 0; top: 0; width: 100%; height: 100%;
+  display: grid; grid-template-columns: 1.05fr 0.95fr;
+  gap: 4rem;
+  align-items: center;
+  padding: 7rem 5rem 4rem;
+  pointer-events: none;
+}
+
+.js .content__inner { opacity: 0; transition: opacity 0.3s; }
+
+.detail { max-width: 620px; justify-self: start; }
+
+.content__title {
+  font-size: 3.6vw; margin: 0; color: #1a1510;
+  letter-spacing: 0.02em;
+  font-family: "Songti SC", "STSong", "SimSun", "Noto Serif SC", serif;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.content__list {
+  list-style: none; margin: 1.6rem 0 0; padding: 0;
+  display: grid; gap: 0.9rem;
+}
+.content__list li {
+  font-size: 1.02rem; line-height: 1.8; color: #2a2318;
+  letter-spacing: 0.02em;
+}
+.content__list b {
+  color: #1a1510; font-weight: 700; margin-right: 0.3em;
+  letter-spacing: 0.08em;
+}
+
+/* 右侧图片占位 */
+.content__media {
+  justify-self: stretch; align-self: stretch;
+  min-height: 55vh;
+  border: 1px dashed rgba(230, 217, 180, 0.25);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  color: rgba(230, 217, 180, 0.4);
+  font-size: 0.9rem; letter-spacing: 0.3em;
+}
+.content__media::after { content: '图片'; }
+
+/* 返回按钮（左上） */
+.content__close {
+  position: absolute; top: 1.6rem; left: 1.8rem; margin: 0;
+  background: none; color: var(--color-link);
+  border: 1px solid; padding: 0; display: block;
+  width: 3.4em; height: 3.4em; font-size: 1.1em; border-radius: 50%;
+  opacity: 0; cursor: pointer; transition: opacity 0.3s;
+}
+.content__close:focus { outline: none; }
+.content__close:hover { background: var(--color-bg); border-color: #d9b877; color: #d9b877; }
+
+/* 场景（地形色块，填充在 HTML 的 defs 里用色卡色） */
+.scene {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100vh; z-index: 1;
+}
+
+.scene .blob-1 path { fill: url(#gradient-1); }
+.scene .blob-2 path { fill: url(#gradient-2); }
+.scene .blob-3 path { fill: url(#gradient-3); }
+.scene .blob-4 path { fill: url(#gradient-4); }
+.scene .blob-5 path { fill: url(#gradient-5); }
+
+.scene path:first-of-type { fill-opacity: 0.1; }
+.scene path:nth-of-type(2) { fill-opacity: 0.2; }
+.scene path:nth-of-type(3) { fill-opacity: 0.3; }
+.scene path:nth-of-type(4) { fill-opacity: 0.4; }
+.scene path:nth-of-type(5) { fill-opacity: 0.5; }
+.scene path:nth-of-type(6) { fill-opacity: 0.6; }
+.scene path:nth-of-type(7) { fill-opacity: 0.7; }
+
+/* 菜单 */
+.menu {
+  position: relative; z-index: 1000; display: flex; flex-direction: column;
+  margin: 0 0 0 22vw; font-size: 4.2vw; align-items: flex-start;
+}
+
+.menu__item {
+  color: var(--color-menu); line-height: 1.25;
+  font-family: "Songti SC", "STSong", "SimSun", "Noto Serif SC", serif;
+  font-weight: 700;
+  display: flex; flex-direction: row; align-items: baseline;
+  flex-wrap: wrap; gap: 0.6em;
+  position: relative;
+  margin: 0.1em 0;
+}
+.menu__item:hover, .menu__item:focus { color: var(--color-menu-hover); }
+
+.menu__name {
+  display: inline-block; position: relative;
+  letter-spacing: 0.04em;
+}
+.menu__desc {
+  font-size: 0.28em; font-weight: 400; letter-spacing: 0.08em;
+  color: var(--color-subtitle);
+  opacity: 0.9;
+}
+
+/* 菜单下划线（色卡色，纯色） */
+.menu__item::before {
+  content: ''; width: 60%; height: 22px;
+  background: #b8918b;
+  position: absolute; left: 0; bottom: -0.2em;
+  transform-origin: 0 0; transform: scale3d(0,1,1);
+}
+.menu__item:nth-child(2)::before { background: #eceae0; }
+.menu__item:nth-child(3)::before { background: #ced1c4; }
+.menu__item:nth-child(4)::before { background: #d1dee7; }
+.menu__item:nth-child(5)::before { background: #bbb6a5; }
+
+.menu__item--showDeco::before {
+  transition: transform 0.8s cubic-bezier(0.2,1,0.3,1);
+  transform: scale3d(1,1,1);
+}
+.menu__item--showDeco:hover::before {
+  transition: transform 0.8s cubic-bezier(0.2,1,0.3,1);
+  transform: scale3d(1.15,1,1);
+}
+
+.menu__name span { display: inline-block; position: relative; }
+
+@media screen and (max-width: 55em) {
+  .content { flex-direction: column; height: auto; min-height: 0; padding-bottom: 10em; }
+  .menu { font-size: 2.6em; margin: 0 auto; align-items: center; }
+  .content__inner {
+    grid-template-columns: 1fr;
+    padding: 7rem 1.5rem 3rem;
+    gap: 2rem;
+  }
+  .content__media { min-height: 40vh; }
+  .content__close { top: 1rem; left: 1rem; }
+}

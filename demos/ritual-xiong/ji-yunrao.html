@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>云绕仙山古寺</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #efe5d2; overflow: hidden; }
+  .stage {
+    position: fixed; inset: 0;
+    display: grid; place-items: center;
+  }
+  .art {
+    /* 竖幅画，按视口高度适配 */
+    height: 94vh;
+    width: auto;
+    max-width: 94vw;
+    object-fit: contain;
+    transform-origin: 50% 88%;   /* 从下缘摇摆，像树扎根 */
+    animation: sway 9s ease-in-out infinite;
+    will-change: transform;
+  }
+  @keyframes sway {
+    0%, 100% { transform: rotate(-0.55deg) translateX(-3px); }
+    50%      { transform: rotate(0.55deg)  translateX(3px); }
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <img class="art" src="assets/img/yunrao1.jpg" alt="云绕仙山古寺">
+</div>
+</body>
+</html>

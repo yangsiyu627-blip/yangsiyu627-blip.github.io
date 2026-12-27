@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>中原吉礼 · 九朝演变</title>
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/layout.css">
+<link rel="stylesheet" href="assets/css/motion.css">
+<link rel="stylesheet" href="assets/css/ji.css">
+<link rel="stylesheet" href="assets/css/zy-wb-edits.css">
+<style>
+  body { background: #0b0a08; }
+  .zy-back {
+    position: fixed; top: 1.2rem; left: 1.4rem; z-index: 9999;
+    color: #e6d9b4; font-family: "Songti SC", "STSong", "SimSun", serif;
+    font-size: .8rem; letter-spacing: .2em; text-decoration: none;
+  }
+  .zy-back:hover { color: #fff; }
+  .zy-tree { position: relative; height: 220vh; background: #0b0a08; }
+  .zy-tree-pin { position: relative; height: 100vh; overflow: hidden; }
+  .zy-tree-canvas { width: 100%; height: 100%; opacity: 0; }
+  .zy-tree-btns {
+    position: absolute; top: 4.5rem; left: 50%; transform: translateX(-50%);
+    display: flex; gap: 8px; opacity: 0; z-index: 3;
+  }
+  .zt-btn {
+    border: 1px solid rgba(217, 184, 119, .4); background: rgba(22, 18, 12, .62);
+    color: #e6d9b4; border-radius: 6px; padding: 8px 12px; font-size: 12px;
+    cursor: pointer; letter-spacing: .06em; font-family: "Songti SC", "STSong", "SimSun", serif;
+  }
+  .zt-btn:hover, .zt-btn.active { background: #d9b877; color: #16120c; border-color: #d9b877; }
+  .zy-mcmc {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    padding: 6rem 2rem;
+    background: #0b0a08;
+    perspective: 1200px;
+  }
+  .zy-mcmc figure {
+    position: relative; margin: 0;
+    overflow: hidden;
+    will-change: clip-path, transform, opacity;
+    cursor: pointer;
+  }
+  .zy-mcmc-tilt {
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+  .zy-mcmc img {
+    max-width: min(1120px, 92vw);
+    height: auto; display: block;
+    border: 1px solid rgba(217, 184, 119, .18);
+    border-radius: 6px;
+    background: #0b0a08;
+    box-shadow: 0 24px 70px -30px rgba(0,0,0,.9);
+  }
+  .zy-mcmc-scan {
+    position: absolute; top: 0; bottom: 0; width: 2px; left: 0;
+    background: linear-gradient(180deg, transparent, rgba(217,184,119,.9), transparent);
+    box-shadow: 0 0 18px rgba(217,184,119,.8);
+    opacity: 0; pointer-events: none; z-index: 2;
+  }
+  .zy-mcmc-hint {
+    position: absolute; right: .8rem; bottom: .7rem; z-index: 3;
+    font-size: .62rem; letter-spacing: .18em; color: rgba(217,184,119,.5);
+    opacity: 0; transition: opacity .3s;
+  }
+  .zy-mcmc figure:hover .zy-mcmc-hint { opacity: 1; }
+</style>
+</head>
+<body>
+
+<a class="zy-back" href="ji.html">← 返回吉礼地图</a>
+
+<div class="zy-scrolly">
+  <section class="zy-intro"><p class="zy-hint">向下滚动</p></section>
+  <section class="zy-chart"><svg class="graph" viewBox="0 0 1400 900" preserveAspectRatio="xMidYMid meet"></svg></section>
+</div>
+
+<section class="zy-tree">
+  <div class="zy-tree-pin">
+    <div class="zy-tree-canvas" id="zyTreeChart"></div>
+    <div class="zy-tree-btns">
+      <button class="zt-btn active" data-focus="">完整视图</button>
+      <button class="zt-btn" data-focus="天神">聚焦·天神</button>
+      <button class="zt-btn" data-focus="地祇">聚焦·地祇</button>
+      <button class="zt-btn" data-focus="人鬼">聚焦·人鬼</button>
+      <button class="zt-btn" id="ztReset">重置缩放</button>
+    </div>
+  </div>
+</section>
+
+<section class="zy-mcmc">
+  <figure>
+    <div class="zy-mcmc-tilt">
+      <img src="assets/img/mcmc-posterior.png" alt="MCMC 轨迹与后验密度" loading="lazy">
+    </div>
+    <span class="zy-mcmc-scan" aria-hidden="true"></span>
+    <span class="zy-mcmc-hint">点击重播</span>
+  </figure>
+</section>
+
+<script src="assets/js/gsap/gsap.min.js"></script>
+<script src="assets/js/gsap/ScrollTrigger.min.js"></script>
+<script src="assets/js/gsap/MotionPathPlugin.min.js"></script>
+<script src="assets/js/echarts.min.js"></script>
+<script src="assets/js/zy-chart.js"></script>
+<script src="assets/js/zy-tree.js"></script>
+<script src="assets/js/zy-mcmc.js"></script>
+</body>
+</html>

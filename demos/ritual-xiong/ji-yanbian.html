@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>吉礼发展演变 · 桑基图</title>
+<style>
+  :root { --paper: #efe8da; --ink: #2a241a; --gold: #c9a761; --gold-2: #d9b877; --line: #b9a87e; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: "Songti SC","STSong","SimSun",serif; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 3rem 2rem 5rem; }
+  .head { text-align: center; margin-bottom: 2.5rem; }
+  .head h1 { font-size: clamp(1.6rem, 3.5vw, 2.6rem); letter-spacing: .28em; margin: 0 0 .6rem; font-weight: 400; }
+  .head p { font-size: .78rem; letter-spacing: .22em; color: #7a6a4a; margin: 0; }
+  svg { display: block; width: 100%; height: auto; }
+  .node rect { fill: #f7f1e3; stroke: var(--ink); stroke-width: 1.2; }
+  .node text { font-size: 17px; fill: var(--ink); }
+  .link { fill: var(--gold); opacity: .72; }
+  .link.dim { fill: var(--gold-2); opacity: .45; }
+  .coltitle { font-size: 15px; letter-spacing: .3em; fill: #7a6a4a; }
+  /* 附表 */
+  table { width: 100%; border-collapse: collapse; margin-top: 3rem; font-size: .86rem; }
+  th, td { border: 1px solid var(--line); padding: .7rem .8rem; text-align: left; vertical-align: top; line-height: 1.7; }
+  th { background: #e9dfc6; letter-spacing: .14em; font-weight: 400; white-space: nowrap; }
+  td.pt { white-space: nowrap; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <h1>吉礼发展演变</h1>
+    <p>先秦 · 奠基 → 秦汉魏晋 · 定型 → 隋唐 · 成熟 → 宋元 · 流变 → 明清 · 集大成</p>
+  </div>
+
+  <svg id="sankey" viewBox="0 0 1240 620" role="img" aria-label="吉礼发展演变桑基图"></svg>
+
+  <table>
+    <thead><tr><th>时期</th><th>阶段</th><th>核心内容</th><th>代表典籍</th><th>特点</th></tr></thead>
+    <tbody id="tb"></tbody>
+  </table>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var data = [
+    ['先秦', '奠基阶段', '确立吉礼为五礼之首，以祭祀天地、祖先、社稷为核心，吉礼框架成型', '《周礼》《仪礼》《礼记》', '礼制体系初步构建，贵族专属礼仪'],
+    ['秦汉魏晋', '定型阶段', '整合先秦古礼，确立国家官方祭祀体系，祭天、祭祖成为王朝核心大典', '《汉书·礼乐志》', '礼制与皇权绑定，逐步官方化'],
+    ['隋唐', '成熟鼎盛', '编纂官方礼典，规范各类祭祀流程，吉礼制度完备系统化', '《大唐开元礼》', '体系完整，影响后世历代礼制'],
+    ['宋元', '传承流变', '继承唐礼框架，礼仪慢慢向民间渗透，出现庶民可以使用的祭祀礼仪', '《政和五礼新仪》', '官方礼制延续，开始庶民化'],
+    ['明清', '集大成阶段', '礼制细化分级，分为大祀、中祀、群祀，祭祀名目繁多，制度严格', '《大明集礼》《大清通礼》', '体系繁杂，古代吉礼发展至顶峰']
+  ];
+
+  var cols = [
+    { x: 40,  w: 200, title: '时 期', key: 0 },
+    { x: 520, w: 200, title: '阶 段', key: 1 },
+    { x: 1000, w: 200, title: '特 点', key: 4 }
+  ];
+  var rowH = 78, rowGap = 26, y0 = 92;
+  var rows = data.length;
+
+  var svg = document.getElementById('sankey');
+  var NS = 'http://www.w3.org/2000/svg';
+  function el(name, attrs) {
+    var e = document.createElementNS(NS, name);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    return e;
+  }
+
+  // 列标题
+  cols.forEach(function (c) {
+    var t = el('text', { x: c.x + c.w / 2, y: y0 - 34, 'text-anchor': 'middle', 'class': 'coltitle' });
+    t.textContent = c.title;
+    svg.appendChild(t);
+  });
+
+  // 每行：两段链路 + 三个节点
+  data.forEach(function (row, i) {
+    var y = y0 + i * (rowH + rowGap);
+    var c0 = cols[0], c1 = cols[1], c2 = cols[2];
+
+    // 链路1：时期 → 阶段
+    svg.appendChild(el('rect', { x: c0.x + c0.w, y: y, width: c1.x - (c0.x + c0.w), height: rowH, rx: 12, class: 'link' }));
+    // 链路2：阶段 → 特点
+    svg.appendChild(el('rect', { x: c1.x + c1.w, y: y, width: c2.x - (c1.x + c1.w), height: rowH, rx: 12, class: 'link' + (i % 2 ? ' dim' : '') }));
+
+    // 三个节点
+    cols.forEach(function (c, j) {
+      var g = el('g', { 'class': 'node' });
+      var rect = el('rect', { x: c.x, y: y, width: c.w, height: rowH, rx: 8 });
+      var txt = el('text', { x: c.x + c.w / 2, y: y + rowH / 2, 'text-anchor': 'middle', 'dominant-baseline': 'middle' });
+      txt.textContent = row[c.key];
+      g.appendChild(rect); g.appendChild(txt);
+      g.appendChild(el('title', {}));
+      g.lastChild.textContent = '核心内容：' + row[2] + '\n代表典籍：' + row[3];
+      svg.appendChild(g);
+    });
+  });
+
+  // 附表
+  var tb = document.getElementById('tb');
+  tb.innerHTML = data.map(function (r) {
+    return '<tr><td class="pt">' + r[0] + '</td><td class="pt">' + r[1] + '</td><td>' + r[2] + '</td><td>' + r[3] + '</td><td>' + r[4] + '</td></tr>';
+  }).join('');
+})();
+</script>
+</body>
+</html>

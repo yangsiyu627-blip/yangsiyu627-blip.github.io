@@ -1,0 +1,21 @@
+/* 工作台可视化编辑 · 已保存（九朝柱状图） */
+div.zy-scrolly:nth-of-type(1) > section.zy-chart:nth-of-type(2) > div.pin-spacer > svg.graph > g.zy-offset{translate:-202px -156px!important;width:107px!important;height:199px!important;scale:1.27!important;}
+svg.graph > g.zy-offset > g.pov-scale > g.pov-pan > text.nlabel:nth-of-type(17){font-size:35px!important;translate:0px 17px!important;}
+svg.graph > g.zy-offset > g.pov-scale > g.pov-pan > text.nlabel:nth-of-type(16){font-size:35px!important;translate:0px 17px!important;}
+svg.graph > g.zy-offset > g.pov-scale > g.pov-pan > text.nlabel:nth-of-type(15){font-size:35px!important;translate:0px 17px!important;}
+svg.graph > g.zy-offset > g.pov-scale > g.pov-pan > text.nlabel:nth-of-type(14){font-size:35px!important;translate:0px 17px!important;}
+svg.graph > g.zy-offset > g.pov-scale > g.pov-pan > text.nlabel:nth-of-type(13){font-size:35px!important;translate:0px 17px!important;}
+svg.graph > g.zy-offset > g.pov-scale > g.pov-pan > text.nlabel:nth-of-type(12){font-size:35px!important;translate:0px 12px!important;}
+svg.graph > g.zy-offset > g.pov-scale > g.pov-pan > text.nlabel:nth-of-type(11){font-size:35px!important;translate:0px 17px!important;}
+svg.graph > g.zy-offset > g.pov-scale > g.pov-pan > text.nlabel:nth-of-type(10){font-size:35px!important;translate:0px 17px!important;}
+svg.graph > g.zy-offset > g.pov-scale > g.pov-pan > text.nlabel:nth-of-type(18){font-size:35px!important;translate:0px 17px!important;}
+html > body > div.zy-scrolly > section.zy-intro:nth-of-type(1) > p.zy-hint{font-size:35px!important;}
+svg.graph > g.zy-offset > g.pov-scale > g.pov-pan > text.vlabel:nth-of-type(9){font-size:30px!important;}
+svg.graph > g.zy-offset > g.pov-scale > g.pov-pan > text.vlabel:nth-of-type(8){font-size:30px!important;}
+svg.graph > g.zy-offset > g.pov-scale > g.pov-pan > text.vlabel:nth-of-type(7){font-size:30px!important;}
+svg.graph > g.zy-offset > g.pov-scale > g.pov-pan > text.vlabel:nth-of-type(6){font-size:30px!important;}
+svg.graph > g.zy-offset > g.pov-scale > g.pov-pan > text.vlabel:nth-of-type(5){font-size:30px!important;}
+svg.graph > g.zy-offset > g.pov-scale > g.pov-pan > text.vlabel:nth-of-type(4){font-size:30px!important;}
+svg.graph > g.zy-offset > g.pov-scale > g.pov-pan > text.vlabel:nth-of-type(3){font-size:32px!important;}
+svg.graph > g.zy-offset > g.pov-scale > g.pov-pan > text.vlabel:nth-of-type(2){font-size:30px!important;}
+svg.graph > g.zy-offset > g.pov-scale > g.pov-pan > text.vlabel:nth-of-type(1){font-size:30px!important;}

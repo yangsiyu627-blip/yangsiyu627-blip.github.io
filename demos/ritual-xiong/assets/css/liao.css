@@ -1,0 +1,50 @@
+/* ══════════ 辽朝吉礼 · 杂志转场（主题覆盖）══════════
+   在 liao-base.css 之后加载：只改配色/字体，字号与排版保持原版 */
+
+body {
+  --color-text: #2a241a;            /* 墨 */
+  --color-bg: #e9d9b5;              /* 古画绢本米黄 */
+  --color-link: #9c3b28;            /* 朱 */
+  --color-link-hover: #2a241a;
+  --cursor-stroke: #7a4a2a;
+  font-family: "Songti SC", "STSong", "SimSun", serif;
+  font-weight: 400;
+}
+
+/* 标题只用宋体，字号/间距沿用原版（首行 14vw，次行 6vw） */
+.heading {
+  font-family: "Songti SC", "STSong", "SimSun", serif;
+  font-weight: 400;
+}
+
+/* 正文 */
+.content__text { color: #3a3226; line-height: 2.05; }
+.content__text h3 {
+  color: #8a5a2a;
+  letter-spacing: .24em;
+  font-weight: 400;
+  font-size: 1rem;
+  margin: 1.7em 0 .3em;
+}
+/* 文章配图：不大，方形居中（原版是圆形头像，画用方图更合适） */
+.content__text img { max-width: 56%; border-radius: 0; }
+
+/* 摘要链接 */
+.item__excerpt-link { color: #9c3b28; }
+.item__excerpt-link span::after { background: #9c3b28; }
+.item__meta { color: #7a6a4a; }
+.item__excerpt p { color: #4a3f2e; }
+
+/* 顶栏 */
+.frame__title { font-family: "Songti SC", "STSong", "SimSun", serif; letter-spacing: .2em; }
+.frame__tagline { color: #6a5c40; }
+
+/* 返回吉礼地图 */
+.liao-back {
+  display: inline-block;
+  margin-bottom: 1.4rem;
+  color: #7a5a2a;
+  font-size: .8rem;
+  letter-spacing: .12em;
+}
+.liao-back:hover { color: #2a241a; }

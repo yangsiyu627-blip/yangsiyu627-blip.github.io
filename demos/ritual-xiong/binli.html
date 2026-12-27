@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>宾礼 · 相见有序</title>
+  <style>
+    :root{--ink:#171510;--paper:#d8c7a1;--paper2:#bca578;--cinnabar:#8d2d24;--jade:#668075;--gold:#c5a665;--line:rgba(232,218,184,.28)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ink);color:#eee5d0;font-family:"Noto Serif SC","Songti SC","STSong",serif;overflow-x:hidden}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:30;opacity:.16;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.38'/%3E%3C/svg%3E")}
+    button{font:inherit}.eyebrow{font:11px/1.4 Georgia,serif;letter-spacing:.34em;text-transform:uppercase;color:#d7bc82}.seal{width:42px;height:42px;border:1px solid rgba(219,184,116,.7);display:grid;place-items:center;color:#dfbd76;font-size:18px;transform:rotate(45deg)}.seal span{transform:rotate(-45deg)}
+    .hero{height:100svh;min-height:680px;position:relative;display:grid;place-items:center;overflow:hidden;background:#1d1912}
+    .hero__art{position:absolute;inset:-3%;background:linear-gradient(90deg,rgba(15,13,9,.78),rgba(15,13,9,.12) 48%,rgba(15,13,9,.62)),url(assets/img/bin-hero.jpg) center/cover no-repeat;filter:saturate(.7) contrast(1.03);transform:scale(1.04);animation:breath 14s ease-in-out infinite alternate}
+    .hero__veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,11,8,.12),rgba(12,11,8,.02) 55%,#171510 100%)}
+    .hero__content{position:relative;width:min(1180px,88vw);display:grid;grid-template-columns:140px 1fr;gap:clamp(35px,7vw,110px);align-items:center}
+    .hero__title{writing-mode:vertical-rl;font-size:clamp(80px,10vw,150px);font-weight:400;line-height:.8;letter-spacing:.08em;color:#eee2c6;text-shadow:0 8px 24px #000}.hero__title small{font-size:15px;letter-spacing:.5em;margin-top:20px;color:#d5b976}
+    .hero__copy{max-width:610px;padding-top:14vh}.hero__copy h1{font-size:clamp(34px,4vw,64px);font-weight:400;letter-spacing:.13em;margin:.55em 0 .38em}.hero__copy p{font-size:clamp(15px,1.35vw,20px);line-height:2.05;letter-spacing:.08em;color:rgba(241,231,207,.82);max-width:560px}
+    .hero__quote{display:flex;gap:22px;align-items:center;margin-top:42px;padding-top:25px;border-top:1px solid var(--line);font-size:14px;color:#d0b77e}.scrollhint{position:absolute;left:50%;bottom:30px;display:flex;gap:10px;align-items:center;font:10px/1 Georgia;letter-spacing:.28em;color:#c9b789;transform:translateX(-50%)}.scrollhint:before{content:"";width:52px;height:1px;background:#b29a68;animation:pulse 1.8s infinite}
+    .ritual{height:480vh;position:relative;background:#171510}.ritual__stage{height:100vh;position:sticky;top:0;overflow:hidden}
+    .ritual__art{position:absolute;inset:-8%;background:url(assets/img/bin-hero.jpg) center/cover no-repeat;filter:saturate(.62) brightness(.63);transition:transform 1.1s cubic-bezier(.2,.65,.2,1),filter .8s}.ritual__art:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(17,15,10,.72),rgba(17,15,10,.08) 48%,rgba(17,15,10,.76))}
+    .ritual[data-step="0"] .ritual__art{transform:scale(1.18) translate(8%,2%)}.ritual[data-step="1"] .ritual__art{transform:scale(1.38) translate(-7%,1%)}.ritual[data-step="2"] .ritual__art{transform:scale(1.58) translate(5%,-2%)}.ritual[data-step="3"] .ritual__art{transform:scale(1.28) translate(-4%,-3%);filter:saturate(.9) brightness(.7)}
+    .ritual__header{position:absolute;left:5vw;top:5vh;z-index:3;display:flex;align-items:center;gap:18px}.ritual__header h2{margin:0;font-weight:400;font-size:23px;letter-spacing:.2em}.ritual__counter{position:absolute;right:5vw;top:5vh;z-index:3;font:12px Georgia,serif;letter-spacing:.24em;color:#d4b879}
+    .ritual__card{position:absolute;left:7vw;bottom:9vh;z-index:4;width:min(520px,82vw);min-height:280px;padding:34px 38px;background:linear-gradient(135deg,rgba(25,22,16,.9),rgba(25,22,16,.54));border:1px solid var(--line);backdrop-filter:blur(8px)}
+    .ritual__num{font:12px Georgia,serif;letter-spacing:.3em;color:#c8a95f}.ritual__name{font-size:clamp(43px,6vw,86px);font-weight:400;letter-spacing:.12em;margin:10px 0 4px}.ritual__en{font:11px Georgia,serif;letter-spacing:.32em;color:#c7af77}.ritual__desc{font-size:15px;line-height:1.9;color:rgba(238,229,208,.78);margin:25px 0 0;max-width:430px}.ritual__card>*{transition:opacity .25s,transform .35s}.ritual__card.changing>*{opacity:0;transform:translateY(12px)}
+    .ritual__rail{position:absolute;right:5vw;top:50%;z-index:4;transform:translateY(-50%);display:grid;gap:24px}.railbtn{width:80px;background:none;border:0;color:rgba(238,229,208,.52);cursor:pointer;text-align:right;letter-spacing:.22em;position:relative;padding-right:30px;transition:.35s}.railbtn:after{content:"";position:absolute;right:0;top:50%;width:14px;height:1px;background:currentColor;transition:.35s}.railbtn.active{color:#ead49d}.railbtn.active:after{width:34px;background:#d6b76e}.railbtn:hover{color:#fff}
+    .ritual__chapters{position:absolute;inset:0;pointer-events:none}.ritual__chapter{height:100vh}
+    .lexicon{min-height:100svh;background:linear-gradient(130deg,#cdbb92,#e2d4b3);color:#211c14;padding:clamp(65px,8vw,120px) 6vw;position:relative;overflow:hidden}.lexicon:before{content:"宾";position:absolute;right:-.07em;top:-.28em;font-size:min(64vw,780px);color:rgba(86,59,29,.045);line-height:1}
+    .lexicon__head{position:relative;display:flex;justify-content:space-between;align-items:end;gap:30px;border-bottom:1px solid rgba(48,37,22,.27);padding-bottom:26px}.lexicon__head h2{font-size:clamp(42px,7vw,90px);font-weight:400;letter-spacing:.12em;margin:0}.lexicon__head p{max-width:520px;line-height:1.9;color:#5f513b;margin:0}.lexicon__grid{position:relative;display:grid;grid-template-columns:minmax(300px,1fr) minmax(360px,1.4fr);gap:clamp(36px,7vw,110px);align-items:center;margin-top:64px}
+    .terms{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid rgba(53,39,21,.25);border-left:1px solid rgba(53,39,21,.25)}.term{min-height:94px;border:0;border-right:1px solid rgba(53,39,21,.25);border-bottom:1px solid rgba(53,39,21,.25);background:rgba(255,250,235,.08);color:#312719;display:flex;align-items:center;justify-content:space-between;padding:16px 22px;cursor:pointer;transition:.3s}.term b{font-weight:400;font-size:31px}.term span{font:10px Georgia,serif;letter-spacing:.18em;color:#756347}.term:hover,.term.active{background:#7d3329;color:#f0e4c9}.term.active span,.term:hover span{color:#d9c89f}
+    .lensScene{position:relative;height:min(65vh,600px);min-height:430px;overflow:hidden;border:1px solid rgba(56,42,22,.3);box-shadow:0 28px 65px rgba(49,34,14,.18);cursor:crosshair;background:#6c5737}.lensScene>img{width:100%;height:100%;object-fit:cover;filter:sepia(.15) saturate(.78);display:block}.lens{position:absolute;width:190px;height:190px;border-radius:50%;border:1px solid rgba(248,230,181,.9);box-shadow:0 0 0 999px rgba(25,18,9,.28),0 12px 30px rgba(0,0,0,.35);background-image:url(assets/img/court.jpg);background-repeat:no-repeat;pointer-events:none;transform:translate(-50%,-50%);left:62%;top:48%}.lens:after{content:"观礼";position:absolute;right:-14px;bottom:-14px;width:47px;height:47px;border-radius:50%;background:#8b2e25;color:#eadab8;display:grid;place-items:center;font-size:12px;letter-spacing:.08em}.detail{position:absolute;left:24px;bottom:22px;width:min(380px,calc(100% - 48px));background:rgba(27,22,14,.88);color:#eee2c8;padding:20px 23px;backdrop-filter:blur(6px);border-left:2px solid #c7a45d}.detail__meta{font:10px Georgia,serif;letter-spacing:.25em;color:#cbae6c}.detail h3{font-weight:400;font-size:27px;letter-spacing:.12em;margin:8px 0}.detail p{font-size:13px;line-height:1.75;margin:0;color:rgba(239,228,202,.75)}
+    .foot{height:180px;background:#171510;color:#b9a77d;display:flex;align-items:center;justify-content:center;text-align:center;letter-spacing:.15em;font-size:13px}.foot span{display:block;color:#655b48;font:10px Georgia,serif;letter-spacing:.35em;margin-top:12px}
+    @keyframes breath{to{transform:scale(1.1) translateX(-1.5%)}}@keyframes pulse{50%{width:18px;opacity:.35}}
+    @media(max-width:760px){.hero{min-height:640px}.hero__content{grid-template-columns:72px 1fr;gap:20px}.hero__title{font-size:68px}.hero__copy{padding-top:5vh}.hero__quote{margin-top:24px}.ritual__rail{right:18px}.railbtn{width:34px;font-size:0;padding:0}.railbtn:after{width:12px}.railbtn.active:after{width:28px}.ritual__card{left:18px;bottom:38px;padding:25px;width:calc(100vw - 72px);min-height:265px}.ritual__header{left:20px}.ritual__counter{right:20px}.lexicon{padding:70px 22px}.lexicon__head{display:block}.lexicon__head p{margin-top:20px}.lexicon__grid{grid-template-columns:1fr;margin-top:40px}.terms{grid-template-columns:repeat(4,1fr)}.term{min-height:74px;padding:10px;display:grid;place-items:center}.term span{display:none}.lensScene{min-height:410px}.lens{width:145px;height:145px}.detail{left:14px;bottom:14px;width:calc(100% - 28px)}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero__art"></div><div class="hero__veil"></div>
+    <div class="hero__content">
+      <div class="hero__title">宾礼<small>亲邦国</small></div>
+      <div class="hero__copy">
+        <div class="eyebrow">THE RITES OF ENCOUNTER · 03</div>
+        <h1>相见，有其距离</h1>
+        <p>春朝、夏宗、秋觐、冬遇。宾礼把远近、尊卑与情谊，安放在每一次迎送、揖让和宴飨之间。它不是冷硬的规矩，而是一门让陌生人成为宾客的艺术。</p>
+        <div class="hero__quote"><div class="seal"><span>宾</span></div><span>「以宾礼亲邦国」<br>——《周礼 · 春官 · 大宗伯》</span></div>
+      </div>
+    </div>
+    <div class="scrollhint">SCROLL TO ENTER</div>
+  </header>
+
+  <main>
+    <section class="ritual" id="ritual" data-step="0">
+      <div class="ritual__stage">
+        <div class="ritual__art"></div>
+        <div class="ritual__header"><div class="seal"><span>仪</span></div><h2>一场相见的次序</h2></div>
+        <div class="ritual__counter"><span id="counter">01</span> / 04</div>
+        <article class="ritual__card" id="ritualCard">
+          <div class="ritual__num" id="ritualNum">第一序</div>
+          <h3 class="ritual__name" id="ritualName">迎</h3>
+          <div class="ritual__en" id="ritualEn">RECEIVE FROM AFAR</div>
+          <p class="ritual__desc" id="ritualDesc">宾客尚未入境，主人先遣人远迎。郊劳不是排场，而是主动缩短彼此的距离：客有来意，主有敬意。</p>
+        </article>
+        <nav class="ritual__rail" aria-label="相见礼序">
+          <button class="railbtn active" data-step="0">迎</button><button class="railbtn" data-step="1">入</button><button class="railbtn" data-step="2">见</button><button class="railbtn" data-step="3">宴</button>
+        </nav>
+      </div>
+      <div class="ritual__chapters" aria-hidden="true"><div class="ritual__chapter"></div><div class="ritual__chapter"></div><div class="ritual__chapter"></div><div class="ritual__chapter"></div></div>
+    </section>
+
+    <section class="lexicon" id="lexicon">
+      <div class="lexicon__head"><div><div class="eyebrow" style="color:#7e5f2e">EIGHT WAYS TO MEET</div><h2>八会之名</h2></div><p>同是朝见，因为季节、时机与规模不同，便有不同的名称。点选一字，再移动观礼镜，读一则相见制度。</p></div>
+      <div class="lexicon__grid">
+        <div class="terms" role="tablist" aria-label="宾礼八名">
+          <button class="term active" data-key="朝"><b>朝</b><span>SPRING</span></button><button class="term" data-key="宗"><b>宗</b><span>SUMMER</span></button>
+          <button class="term" data-key="觐"><b>觐</b><span>AUTUMN</span></button><button class="term" data-key="遇"><b>遇</b><span>WINTER</span></button>
+          <button class="term" data-key="会"><b>会</b><span>ASSEMBLY</span></button><button class="term" data-key="同"><b>同</b><span>GREAT MEET</span></button>
+          <button class="term" data-key="问"><b>问</b><span>INQUIRY</span></button><button class="term" data-key="视"><b>视</b><span>GRAND VISIT</span></button>
+        </div>
+        <div class="lensScene" id="lensScene">
+          <img src="assets/img/court.jpg" alt="古代朝会仪仗图">
+          <div class="lens" id="lens"></div>
+          <div class="detail"><div class="detail__meta" id="termMeta">SPRING AUDIENCE · 春见</div><h3 id="termTitle">朝 · 春日朝见</h3><p id="termDesc">诸侯依时入朝，呈献方物、陈述政事。季节给相见定下节律，也让邦国关系在一次次往来中被重新确认。</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="foot">敬，不止于一揖；礼，始于为他人留出位置。<span>THE RITES OF ENCOUNTER</span></footer>
+
+  <script>
+    const steps=[
+      {num:'第一序',name:'迎',en:'RECEIVE FROM AFAR',desc:'宾客尚未入境，主人先遣人远迎。郊劳不是排场，而是主动缩短彼此的距离：客有来意，主有敬意。'},
+      {num:'第二序',name:'入',en:'ENTER WITH TOKEN',desc:'入门之前，身份先由圭、璧与聘物说明。器物既是凭信，也是双方可以共同理解的一套语言。'},
+      {num:'第三序',name:'见',en:'BOW AND YIELD',desc:'主客相见，以揖让调整彼此的位置。进退、辞受、先后皆有节度，让尊重成为可以看见的动作。'},
+      {num:'第四序',name:'宴',en:'FEAST AS ONE',desc:'礼成而设宴。席位仍有次序，气氛却由庄重转向亲近；陌生的来使，也在共饮之间成为座上之宾。'}
+    ];
+    const ritual=document.querySelector('#ritual'),card=document.querySelector('#ritualCard');let current=0,lock=0;
+    function setStep(i){i=Math.max(0,Math.min(3,i));if(i===current||lock)return;current=i;lock=1;card.classList.add('changing');setTimeout(()=>{const d=steps[i];ritual.dataset.step=i;document.querySelector('#ritualNum').textContent=d.num;document.querySelector('#ritualName').textContent=d.name;document.querySelector('#ritualEn').textContent=d.en;document.querySelector('#ritualDesc').textContent=d.desc;document.querySelector('#counter').textContent=String(i+1).padStart(2,'0');document.querySelectorAll('.railbtn').forEach((b,n)=>b.classList.toggle('active',n===i));card.classList.remove('changing');lock=0},220)}
+    function onScroll(){const r=ritual.getBoundingClientRect(),travel=ritual.offsetHeight-innerHeight;if(r.top<=0&&r.bottom>=innerHeight)setStep(Math.round(Math.min(1,Math.max(0,-r.top/travel))*3))}
+    addEventListener('scroll',onScroll,{passive:true});document.querySelectorAll('.railbtn').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.step;scrollTo({top:ritual.offsetTop+i*(ritual.offsetHeight-innerHeight)/3,behavior:'smooth'})}));
+    const termData={
+      '朝':['SPRING AUDIENCE · 春见','朝 · 春日朝见','诸侯依时入朝，呈献方物、陈述政事。季节给相见定下节律，也让邦国关系在一次次往来中被重新确认。'],
+      '宗':['SUMMER AUDIENCE · 夏见','宗 · 夏日朝见','“宗”有尊奉、会聚之意。夏日来见，礼仪与“朝”相类，名称却保留了时令的差别。'],
+      '觐':['AUTUMN AUDIENCE · 秋见','觐 · 秋日朝见','秋收之后，诸侯入觐。觐有“见”之意，也强调下见上、远见近的政治关系。'],
+      '遇':['WINTER AUDIENCE · 冬见','遇 · 冬日朝见','冬日之见称“遇”。四时之名把一次会面放进天地运行之中，使邦交拥有固定节奏。'],
+      '会':['TIMELY ASSEMBLY · 时见','会 · 因事而聚','天子有征讨或重大事务，临时召集诸侯相见。它不循固定年期，而因共同事务成会。'],
+      '同':['GREAT ASSEMBLY · 殷见','同 · 四方大同','众多诸侯同时朝见称“同”。规模越大，班次、仪仗与进退越需要严密的秩序。'],
+      '问':['DIPLOMATIC INQUIRY · 时聘','问 · 使者聘问','诸侯按时派卿大夫出使，以礼物和言辞沟通邦国。人未必亲至，敬意由使者传达。'],
+      '视':['GRAND MISSION · 殷覜','视 · 大规模聘问','较大规模的出使与聘问称“视”。它让邦国彼此察看近况，也再次确认关系与名分。']
+    };
+    document.querySelectorAll('.term').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.term').forEach(x=>x.classList.remove('active'));btn.classList.add('active');const d=termData[btn.dataset.key];document.querySelector('#termMeta').textContent=d[0];document.querySelector('#termTitle').textContent=d[1];document.querySelector('#termDesc').textContent=d[2]}));
+    const scene=document.querySelector('#lensScene'),lens=document.querySelector('#lens');function moveLens(e){const r=scene.getBoundingClientRect(),x=Math.max(0,Math.min(r.width,e.clientX-r.left)),y=Math.max(0,Math.min(r.height,e.clientY-r.top)),iw=scene.querySelector('img').naturalWidth,ih=scene.querySelector('img').naturalHeight,scale=Math.max(r.width/iw,r.height/ih),dw=iw*scale,dh=ih*scale,ox=(r.width-dw)/2,oy=(r.height-dh)/2;lens.style.left=x+'px';lens.style.top=y+'px';lens.style.backgroundSize=(dw*1.7)+'px '+(dh*1.7)+'px';lens.style.backgroundPosition=(-((x-ox)*1.7-95))+'px '+(-((y-oy)*1.7-95))+'px'}
+    scene.addEventListener('pointermove',moveLens);scene.addEventListener('pointerdown',moveLens);
+  </script>
+</body>
+</html>

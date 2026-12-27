@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="no-js">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>礼序千年 · 中国古代礼仪的演变</title>
+<meta name="description" content="以长卷为线索，读中国古代五礼：吉、嘉、宾、军、凶。礼之源起、五礼之门、礼义之兵与丧服之制。">
+<meta name="theme-color" content="#efe8da">
+<script>document.documentElement.classList.remove('no-js');</script>
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/layout.css">
+<link rel="stylesheet" href="assets/css/motion.css">
+<link rel="stylesheet" href="assets/css/acts.css">
+<link rel="stylesheet" href="assets/css/wb-edits.css">
+</head>
+<body class="is-loading">
+
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ══════════ 载入 ══════════ -->
+<div id="loader" class="loader">
+  <div class="loader-inner">
+    <div class="loader-seal" aria-hidden="true">礼</div>
+    <h1 class="loader-title">礼序千年</h1>
+    <p class="loader-sub">RITES IN TIME · THE FIVE RITES OF CHINA</p>
+    <div class="loader-bar"><i></i></div>
+    <div class="loader-meta">
+      <span class="loader-pct">0</span><span class="loader-pct-sign">%</span>
+      <span class="loader-hint">展卷中</span>
+    </div>
+    <button class="loader-go" type="button">启 卷</button>
+  </div>
+  <p class="loader-foot">向下卷动，或按 → 逐章阅读</p>
+</div>
+
+<!-- ══════════ 顶栏 ══════════ -->
+<header class="topbar" id="topbar">
+  <a class="brand" href="#acts">
+    <span class="brand-cn">礼序千年</span>
+    <span class="brand-en">RITES IN TIME</span>
+  </a>
+  <nav class="topnav" aria-label="主导航">
+    <a href="#acts" data-nav="acts">序</a>
+  </nav>
+  <button class="scroll-cue" id="scrollCue" type="button" aria-label="继续向下">
+    <span>卷</span><i></i>
+  </button>
+</header>
+
+<!-- ══════════ 右侧进度 ══════════ -->
+<nav class="rail" id="rail" aria-label="章节进度">
+  <ol>
+    <li><a href="#acts" data-rail="acts"><span>序</span></a></li>
+  </ol>
+</nav>
+
+<main id="main">
+
+<!-- ══════════ 三幕：字卡 → 正文 → 门户 ══════════ -->
+<section id="acts" class="acts" data-section="acts"></section>
+
+</main>
+
+<footer class="footer">
+  <div class="shell footer-in">
+    <div class="foot-left">
+      <p class="foot-title">礼序千年 · 中国古代礼仪的演变</p>
+      <p class="foot-meta">内容整理自《古代礼仪的演变数字可视化设计——「五礼」》；引文据《周礼》《礼记》《仪礼》《通典》《辽史》《金史》等。</p>
+      <p class="foot-meta">交互与版式参考 CGTN《The Song, Painted》之意匠，重制为可替换内容的静态站点。</p>
+    </div>
+    <div class="foot-right">
+      <p class="foot-mono">吉 · 嘉 · 宾 · 军 · 凶</p>
+      <p class="foot-mono dim">MMXXV</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════ 侧栏 · 图注 ══════════ -->
+<aside class="drawer" id="drawer" aria-hidden="true" role="dialog" aria-modal="false" aria-labelledby="drawerTitle">
+  <button class="drawer-close" id="drawerClose" type="button" aria-label="关闭">✕</button>
+  <div class="drawer-scroll">
+    <p class="drawer-kicker" id="drawerKicker">吉礼 · 一</p>
+    <h3 class="drawer-title" id="drawerTitle"></h3>
+    <p class="drawer-period" id="drawerPeriod"></p>
+    <figure class="drawer-fig" id="drawerFig">
+      <img id="drawerImg" src="" alt="">
+      <figcaption id="drawerCap"></figcaption>
+    </figure>
+    <blockquote class="drawer-quote" id="drawerQuote"></blockquote>
+    <p class="drawer-cite" id="drawerCite"></p>
+    <div class="drawer-body" id="drawerBody"></div>
+  </div>
+</aside>
+<div class="scrim" id="scrim"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/map-geo.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/map.js"></script>
+<script src="assets/js/acts.js"></script>
+</body>
+</html>

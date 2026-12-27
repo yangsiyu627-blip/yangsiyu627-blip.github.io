@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.wrapper,
+.content {
+  position: relative;
+  width: 100%;
+  z-index: 1;
+}
+
+.content {
+  overflow-x: hidden;
+}
+
+.content .section {
+  width: 100%;
+  height: 100vh;
+}
+
+.content .section.hero {
+  background-image: url(assets/img/bin-hero.jpg);
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.image-container {
+  width: 100%;
+  height: 100vh;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  perspective: 500px;
+  overflow: hidden;
+}
+
+.image-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+}
+
+/* 五礼切换按钮（右上方） */
+.bin-rites {
+  position: fixed;
+  top: clamp(.9rem, 1.8vw, 1.4rem);
+  right: clamp(1.2rem, 4vw, 3rem);
+  z-index: 50;
+  display: flex;
+  gap: .55rem;
+}
+.bin-r {
+  width: 2rem; height: 2rem;
+  display: grid; place-items: center;
+  font-family: "Songti SC", "STSong", "SimSun", serif;
+  font-size: .86rem; letter-spacing: 0;
+  border: 1px solid rgba(242, 236, 224, .4); border-radius: 50%;
+  color: #f2ece0; text-decoration: none;
+  opacity: .62;
+  transition: opacity .3s, background .3s, color .3s, transform .3s;
+}
+.bin-r:hover { opacity: 1; transform: translateY(-2px); }
+.bin-r.on { opacity: 1; background: #d9b877; border-color: #d9b877; color: #1a1510; }
+.bin-r.is-off { opacity: .32; cursor: default; }
+
+/* 第二幕：一排字（叠在百美图卷上，垂直居中、水平靠左，逐字浮现） */
+.bin-line {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 6rem clamp(1.5rem, 6vw, 8rem);
+  z-index: 4;
+  pointer-events: none;
+}
+.bin-line__text {
+  max-width: 780px;
+  font-family: "Songti SC", "STSong", "SimSun", "Noto Serif SC", serif;
+  font-size: clamp(1.1rem, 1.6vw, 1.5rem);
+  line-height: 2.2;
+  letter-spacing: .12em;
+  color: #000000;
+  text-align: left;
+}
+.bin-line__text .ch {
+  display: inline-block;
+  opacity: 0;
+  will-change: opacity, transform, filter;
+}
+.bin-line__text .ch--space { width: .42em; }
+</style>
+<script src="assets/js/gsap/gsap.min.js"></script>
+<script src="assets/js/gsap/ScrollTrigger.min.js"></script>
+</head>
+<body>
+
+<nav class="bin-rites" aria-label="五礼切换">
+  <a class="bin-r" href="ji.html" title="吉礼">吉</a>
+  <a class="bin-r" href="jia-jiaohu.html" title="嘉礼">嘉</a>
+  <a class="bin-r on" title="宾礼">宾</a>
+  <span class="bin-r is-off" title="军礼 · 待建">军</span>
+  <a class="bin-r" href="xiong.html" title="凶礼">凶</a>
+</nav>
+
+<div class="wrapper">
+  <div class="content">
+    <section class="section hero"></section>
+  </div>
+  <div class="image-container">
+    <img src="assets/img/hero-zoom-main.webp" alt="image">
+  </div>
+</div>
+
+<section class="bin-line">
+  <p class="bin-line__text" id="bin-line-text">我们如今在会面、接待、交际之中恪守的分寸与敬意，顺着时光往回探寻，便能看见古老宾礼的影子。它曾经安顿邦国聘问、朝堂朝觐里所有相见的仪式，如今褪去繁复仪节，敬以待客、有序相交的内核，依旧留在我们待人相接的习惯里。</p>
+</section>
+
+<script>
+console.clear();
+
+gsap.registerPlugin(ScrollTrigger);
+
+window.addEventListener("load", () => {
+  // 供工作台调用的重建函数：按给定文字拆分并重建整条时间轴
+  window.__rebuildBinLine = function (rawText) {
+    // 先销毁旧时间轴
+    if (window.__binTimeline && window.__binTimeline.scrollTrigger) {
+      window.__binTimeline.scrollTrigger.kill();
+    }
+    window.__binTimeline = null;
+
+    var line = document.getElementById('bin-line-text');
+    if (!line) return;
+
+    var raw = (rawText != null ? String(rawText) : (line.getAttribute('data-raw') || line.textContent)).trim();
+    line.setAttribute('data-raw', raw);
+    line.textContent = '';
+    Array.prototype.forEach.call(raw, function (ch) {
+      var s = document.createElement('span');
+      s.className = 'ch' + (ch === ' ' ? ' ch--space' : '');
+      s.textContent = ch;
+      line.appendChild(s);
+    });
+    var chars = line.querySelectorAll('.ch');
+    var n = chars.length;
+
+    // 单条时间轴：zoom 占前 150vh，文字占后 60vh（总 210vh，pin 保持百美图卷不动）
+    var tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: ".wrapper",
+        start: "top top",
+        end: "+=210%",
+        pin: true,
+        scrub: true,
+        markers: true
+      }
+    });
+
+    tl.to("img", {
+      scale: 2,
+      z: 350,
+      transformOrigin: "center center",
+      ease: "power1.inOut",
+      duration: 1.5
+    }, 0)
+      .to(".section.hero", {
+        scale: 1.1,
+        transformOrigin: "center center",
+        ease: "power1.inOut",
+        duration: 1.5
+      }, 0);
+
+    if (n) {
+      gsap.set(chars, { opacity: 0, y: 18, filter: 'blur(7px)' });
+      tl.to(chars, {
+        opacity: 1,
+        y: 0,
+        filter: 'blur(0px)',
+        duration: 0.06,
+        stagger: n > 1 ? 0.54 / (n - 1) : 0,
+        ease: 'power2.out'
+      }, 1.5);
+    }
+    window.__binTimeline = tl;
+  };
+
+  window.__rebuildBinLine();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>凶礼 · 送葬图卷</title>
+<style>
+  :root { --paper: #0d0b08; --ink: #e6d9b4; --hair: rgba(242,236,224,.16); }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--paper); overflow: hidden; }
+
+  /* ── 顶栏 ── */
+  .xj-top {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 900;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: clamp(.9rem, 1.8vw, 1.4rem) clamp(1.2rem, 4vw, 3rem);
+    color: #f2ece0;
+    pointer-events: none;
+  }
+  .xj-top a, .xj-top .xj-r { pointer-events: auto; }
+  .xj-brand { position: absolute; left: 50%; transform: translateX(-50%); display: flex; align-items: baseline; gap: .7rem; }
+  .xj-cn { font-family: "Songti SC", "STSong", "SimSun", serif; font-size: 1.1rem; letter-spacing: .3em; }
+  .xj-en { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .58rem; letter-spacing: .3em; opacity: .55; }
+  .xj-back { font-size: .78rem; letter-spacing: .2em; opacity: .8; transition: opacity .3s; color: #f2ece0; text-decoration: none; }
+  .xj-back:hover { opacity: 1; }
+  .xj-rites { display: flex; gap: .55rem; }
+  .xj-r {
+    width: 2rem; height: 2rem; display: grid; place-items: center;
+    font-family: "Songti SC", "STSong", "SimSun", serif; font-size: .86rem; letter-spacing: 0;
+    border: 1px solid rgba(242, 236, 224, .4); border-radius: 50%;
+    opacity: .6; cursor: default; color: #f2ece0; text-decoration: none;
+    transition: opacity .3s, background .3s, color .3s, transform .3s;
+  }
+  a.xj-r { cursor: pointer; }
+  .xj-r:hover { opacity: 1; transform: translateY(-2px); }
+  .xj-r.on { opacity: 1; background: #d9b877; border-color: #d9b877; color: #1a1510; }
+
+  /* ── 全屏舞台（无边框） ── */
+  .stage {
+    position: fixed; inset: 0;
+    overflow: hidden;
+    cursor: ew-resize;
+    user-select: none;
+    -webkit-user-select: none;
+    background: #0f0d0a;
+  }
+  .scroll {
+    position: absolute; top: 0; left: 0;
+    height: 100%; width: auto;
+    will-change: transform;
+  }
+
+  /* ── 拂尘 ── */
+  .wipe-canvas {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    cursor: crosshair; touch-action: none;
+    z-index: 3;
+  }
+  .wipe-caption {
+    position: absolute;
+    left: clamp(1.2rem, 3vw, 2.6rem);
+    bottom: clamp(1.2rem, 3vw, 2.4rem);
+    max-width: 46ch;
+    color: var(--paper);
+    pointer-events: none;
+    text-shadow: 0 1px 24px rgba(0, 0, 0, .85);
+    z-index: 2;
+  }
+  .wipe-q { font-size: clamp(.88rem, 1.15vw, 1.04rem); line-height: 1.95; margin-bottom: .5em; }
+  .wipe-c { font-size: .68rem; letter-spacing: .14em; opacity: .62; margin: 0; }
+  .wipe-hint {
+    position: absolute; inset: 0;
+    display: grid; place-content: center; justify-items: center;
+    gap: 1.2rem;
+    color: rgba(242, 236, 224, .82);
+    pointer-events: none;
+    transition: opacity .8s;
+    z-index: 2;
+  }
+  .wipe-hint i {
+    width: 3rem; height: 3rem;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    position: relative;
+  }
+  .wipe-hint i::before {
+    content: "";
+    position: absolute;
+    inset: 50% auto auto 50%;
+    width: .5rem; height: .5rem;
+    background: currentColor;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .wipe-hint i::after { content: ""; position: absolute; inset: -1px; border-radius: 50%; border: 1px solid currentColor; animation: pulseRing 2.4s infinite; }
+  .wipe-hint span { font-size: .74rem; letter-spacing: .34em; }
+  .wipe-hint.is-off { opacity: 0; }
+  .wipe-reset {
+    position: absolute; right: 1.4rem; top: 5.4rem;
+    font-size: .68rem; letter-spacing: .2em;
+    padding: .35em 1em;
+    border: 1px solid rgba(242, 236, 224, .3);
+    color: var(--paper);
+    background: transparent;
+    opacity: .65;
+    transition: .3s;
+    z-index: 4;
+  }
+  .wipe-reset:hover { background: var(--paper); color: var(--ink); opacity: 1; }
+  .wipe-count { position: absolute; right: 1.4rem; bottom: 1.2rem; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .64rem; letter-spacing: .14em; color: rgba(242, 236, 224, .5); z-index: 2; }
+
+  @keyframes pulseRing {
+    0% { transform: scale(1); opacity: .7; }
+    70% { transform: scale(1.9); opacity: 0; }
+    100% { transform: scale(1.9); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="xj-top">
+  <a class="xj-back" href="index.html?skip=1&goto=portal">← 五礼门户</a>
+  <div class="xj-brand">
+    <span class="xj-cn">凶礼</span>
+    <span class="xj-en">MOURNING</span>
+  </div>
+  <nav class="xj-rites" aria-label="五礼切换">
+    <a class="xj-r" href="ji.html" title="吉礼">吉</a>
+    <span class="xj-r" title="嘉礼 · 待建">嘉</span>
+    <a class="xj-r" href="bin.html" title="宾礼">宾</a>
+    <span class="xj-r" title="军礼 · 待建">军</span>
+    <span class="xj-r on" title="凶礼">凶</span>
+  </nav>
+</header>
+
+<div class="stage" id="stage">
+  <img class="scroll" id="scroll" src="assets/img/songzang.jpg" alt="送葬图卷">
+  <canvas class="wipe-canvas" id="wipeCanvas"></canvas>
+  <div class="wipe-caption">
+    <p class="wipe-q">「丧礼者，以生者饰死者也，大象其生以送其死也。」</p>
+    <p class="wipe-c">——《荀子 · 礼论》</p>
+  </div>
+  <div class="wipe-hint" id="wipeHint"><i></i><span>按住拖动 · 拂去尘墨</span></div>
+  <button class="wipe-reset" id="wipeReset" type="button">重置</button>
+  <span class="wipe-count" id="wipeCount">0%</span>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var stage = document.getElementById('stage');
+  var scroll = document.getElementById('scroll');
+  var canvas = document.getElementById('wipeCanvas');
+  var ctx = canvas.getContext('2d');
+  var hint = document.getElementById('wipeHint');
+  var countEl = document.getElementById('wipeCount');
+  var resetBtn = document.getElementById('wipeReset');
+
+  /* ───────────── 拂尘 ───────────── */
+  var w = 0, h = 0, dpr = 1;
+  var cols = 0, rows = 0, cell = 26;
+  var grid = null, cleared = 0;
+  var drawing = false, lastX = 0, lastY = 0, revealed = false;
+
+  function paint() {
+    var g = ctx.createLinearGradient(0, 0, w, h);
+    g.addColorStop(0, '#241c13');
+    g.addColorStop(.45, '#181209');
+    g.addColorStop(1, '#0b0906');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, w, h);
+
+    for (var i = 0; i < 220; i++) {
+      var x = Math.random() * w, y = Math.random() * h;
+      var r = Math.random() * Math.min(w, h) * .16 + 8;
+      var rg = ctx.createRadialGradient(x, y, 0, x, y, r);
+      var warm = Math.random() > .5;
+      rg.addColorStop(0, warm
+        ? 'rgba(120,92,52,' + (Math.random() * .16) + ')'
+        : 'rgba(20,16,11,' + (Math.random() * .5) + ')');
+      rg.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = rg;
+      ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+    }
+    for (var j = 0; j < 90; j++) {
+      ctx.strokeStyle = 'rgba(226,214,188,' + (Math.random() * .05 + .01) + ')';
+      ctx.lineWidth = Math.random() * 3 + .3;
+      ctx.beginPath();
+      var sx = Math.random() * w, sy = Math.random() * h;
+      ctx.moveTo(sx, sy);
+      ctx.quadraticCurveTo(
+        sx + (Math.random() - .5) * 160, sy + (Math.random() - .5) * 60,
+        sx + (Math.random() - .5) * 340, sy + (Math.random() - .5) * 120
+      );
+      ctx.stroke();
+    }
+    for (var k = 0; k < 320; k++) {
+      ctx.fillStyle = 'rgba(236,226,204,' + (Math.random() * .09) + ')';
+      var s = Math.random() * 1.8 + .3;
+      ctx.fillRect(Math.random() * w, Math.random() * h, s, s);
+    }
+    var vg = ctx.createRadialGradient(w / 2, h / 2, Math.min(w, h) * .2, w / 2, h / 2, Math.max(w, h) * .72);
+    vg.addColorStop(0, 'rgba(0,0,0,0)');
+    vg.addColorStop(1, 'rgba(0,0,0,.62)');
+    ctx.fillStyle = vg;
+    ctx.fillRect(0, 0, w, h);
+    ctx.globalCompositeOperation = 'source-over';
+  }
+
+  function layout() {
+    var rect = stage.getBoundingClientRect();
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = Math.max(1, Math.round(rect.width));
+    h = Math.max(1, Math.round(rect.height));
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    canvas.style.width = w + 'px';
+    canvas.style.height = h + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cols = Math.ceil(w / cell);
+    rows = Math.ceil(h / cell);
+    grid = new Uint8Array(cols * rows);
+    cleared = 0;
+    revealed = false;
+    canvas.style.opacity = '1';
+    canvas.style.pointerEvents = 'auto';
+    paint();
+    if (hint) hint.classList.remove('is-off');
+    if (countEl) countEl.textContent = '0%';
+  }
+
+  function markCleared(x, y, r) {
+    var c0 = Math.max(0, Math.floor((x - r) / cell));
+    var c1 = Math.min(cols - 1, Math.floor((x + r) / cell));
+    var r0 = Math.max(0, Math.floor((y - r) / cell));
+    var r1 = Math.min(rows - 1, Math.floor((y + r) / cell));
+    for (var ry = r0; ry <= r1; ry++) {
+      for (var cx = c0; cx <= c1; cx++) {
+        var i = ry * cols + cx;
+        if (!grid[i]) { grid[i] = 1; cleared++; }
+      }
+    }
+    var ratio = cleared / (cols * rows);
+    if (countEl) countEl.textContent = Math.round(ratio * 100) + '%';
+    if (!revealed && ratio > .6) {
+      revealed = true;
+      if (hint) hint.classList.add('is-off');
+      canvas.style.transition = 'opacity 1.2s ease';
+      canvas.style.opacity = '0';
+      canvas.style.pointerEvents = 'none';
+    }
+  }
+
+  function erase(x, y) {
+    var r = Math.max(28, Math.min(w, h) * .085);
+    var g = ctx.createRadialGradient(x, y, r * .2, x, y, r);
+    g.addColorStop(0, 'rgba(0,0,0,1)');
+    g.addColorStop(.65, 'rgba(0,0,0,.92)');
+    g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.globalCompositeOperation = 'source-over';
+    markCleared(x, y, r);
+  }
+
+  function pos(e) {
+    var rect = stage.getBoundingClientRect();
+    return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+  }
+
+  canvas.addEventListener('pointerdown', function (e) {
+    if (revealed) return;
+    drawing = true;
+    canvas.setPointerCapture(e.pointerId);
+    var p = pos(e);
+    lastX = p.x; lastY = p.y;
+    erase(p.x, p.y);
+  });
+  canvas.addEventListener('pointermove', function (e) {
+    if (!drawing || revealed) return;
+    var p = pos(e);
+    var dist = Math.hypot(p.x - lastX, p.y - lastY);
+    var steps = Math.max(1, Math.ceil(dist / 12));
+    for (var i = 1; i <= steps; i++) {
+      erase(lastX + (p.x - lastX) * (i / steps), lastY + (p.y - lastY) * (i / steps));
+    }
+    lastX = p.x; lastY = p.y;
+  });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (ev) {
+    canvas.addEventListener(ev, function () { drawing = false; });
+  });
+
+  resetBtn && resetBtn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    canvas.style.transition = 'none';
+    layout();
+    canvas.style.pointerEvents = 'auto';
+    requestAnimationFrame(function () { canvas.style.transition = ''; });
+  });
+
+  /* ───────────── 拂尘完成后 · 横向浏览画卷 ───────────── */
+  var x = 0, max = 0, raf = 0;
+
+  function updateMax() {
+    max = Math.max(0, scroll.offsetWidth - stage.clientWidth);
+    x = Math.min(0, Math.max(-max, x));
+    scroll.style.transform = 'translateX(' + x + 'px)';
+  }
+
+  stage.addEventListener('wheel', function (e) {
+    if (!revealed) return;
+    e.preventDefault();
+    max = Math.max(0, scroll.offsetWidth - stage.clientWidth);
+    x = Math.min(0, Math.max(-max, x - e.deltaY));
+    if (!raf) raf = requestAnimationFrame(function () {
+      raf = 0;
+      scroll.style.transform = 'translateX(' + x + 'px)';
+    });
+  }, { passive: false });
+
+  window.addEventListener('resize', function () {
+    clearTimeout(window.__xjRt);
+    window.__xjRt = setTimeout(function () {
+      if (!revealed) layout();
+      updateMax();
+    }, 260);
+  });
+  scroll.addEventListener('load', updateMax);
+  if (scroll.complete) updateMax(); else scroll.onload = updateMax;
+
+  layout();
+})();
+</script>
+</body>
+</html>
