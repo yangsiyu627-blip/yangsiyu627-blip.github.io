@@ -40,3 +40,41 @@
 .mv-reveal{opacity:1;transform:none}.mv-reveal.mv-revealed{animation:mvWipeIn .66s cubic-bezier(.16,.8,.2,1) both}@keyframes mvWipeIn{from{clip-path:inset(5% 5% 5% 5% round 24px);opacity:.55;transform:translateY(12px)}to{clip-path:inset(0 round 0);opacity:1;transform:none}}
 @media(max-width:800px){#detail.mv-ready .mv-character-stage,.mv-process-layout{grid-template-columns:1fr;gap:12px}.mv-role-orbit{min-height:410px!important}.mv-role-right{padding:16px}.mv-role-right .mv-char-image img{max-height:340px}.mv-fan-label{font-size:10px}#detail.mv-ready .mv-shot-bar{border-radius:20px}#detail.mv-ready .mv-shot-track.mv-fan-track{height:clamp(180px,66vw,370px)}#detail.mv-ready .mv-fan-track button{width:83%;padding:3px 3px 7px}#detail.mv-ready .mv-fan-track span{font-size:10px;padding:5px 4px 0}#detail.mv-ready .mv-shot-bar>button{flex-basis:26px;height:26px;margin:3px;font-size:13px}.mv-story .mv-shot-notes{grid-template-columns:1fr;gap:5px}.mv-process-orbit,.mv-process-card{min-height:300px}.mv-monitor{padding:25px 4%}.mv-display{border-width:6px;border-radius:8px}.mv-display-top{font-size:7px;padding:5px}.mv-stand{height:25px}}
 @media(prefers-reduced-motion:reduce){.mv-reveal.mv-revealed{animation:none!important}.mv-fan-track button{transition:none!important}}
+
+
+/* Demo 01: original gallery wave, 900px perspective, 14:9 images, continuous marquees. */
+#detail.mv-ready .mv-rotation-demo{position:relative;overflow:clip;background:#141414;color:#fff;isolation:isolate;max-width:100%;margin:0}
+.mv-rotation-demo .mv-rot-gallery{position:relative;display:flex;flex-direction:column;align-items:center;padding:25vh 0 35vh}
+.mv-rot-wrap{width:min(100%,600px);perspective:900px;margin-bottom:-55px;position:relative}
+.mv-rot-item{width:100%;aspect-ratio:14/9;background-size:cover;background-position:center;background-repeat:no-repeat;will-change:transform}
+.mv-rot-mark{position:absolute;inset:0;z-index:2;pointer-events:none;mix-blend-mode:plus-lighter}
+.mv-rot-mark-inner{width:max-content;position:sticky;top:calc(50vh - 44px);font:800 clamp(22px,16vw,88px)/1 Arial,sans-serif;text-transform:uppercase;letter-spacing:-.045em;color:rgb(190,175,110);white-space:nowrap;will-change:transform}
+.mv-rotation-demo:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 58%,#0003 100%);z-index:3}
+#detail.mv-ready .mv-hero{min-height:35vh;padding-bottom:4vw}
+#detail.mv-ready .mv-shot-bar{background:#1f1e1d;border-radius:0;padding:12px 0}
+#detail.mv-ready .mv-shot-bar:before{border-color:#57504a}
+#detail.mv-ready .mv-fan-track button{border-color:#2d2926;background:#ded2bc}
+#detail.mv-ready .mv-fan-track button.active{border-color:#f6deb0;background:#f6deb0}
+#detail.mv-ready .mv-fan-track{height:clamp(260px,45vw,600px);cursor:grab}
+#detail.mv-ready .mv-fan-track.mv-dragging button{transition:none!important}
+#detail.mv-ready .mv-character-stage,#detail.mv-ready .mv-process-layout{touch-action:pan-y;cursor:grab}
+#detail.mv-ready .mv-character-stage:active,#detail.mv-ready .mv-process-layout:active{cursor:grabbing}
+#detail.mv-ready .mv-role-orbit{border-radius:24px;min-height:470px;background:#f0eeea;color:#1d1b1a}
+.mv-role-orbit .mv-orbit-title{color:#554b40}.mv-role-orbit .mv-orbit-ring{background:repeating-conic-gradient(from -90deg,#888 0deg .8deg,transparent 1deg 7deg);width:min(260px,76%)}
+.mv-role-orbit .mv-orbit-ring:before{background:#eee9e1}.mv-role-orbit .mv-orbit-center{width:83%;height:83%;border-radius:50%;overflow:hidden;background:#fff;display:flex;align-items:center;justify-content:center}
+.mv-orbit-center .mv-cast-portrait{position:absolute;height:100%;width:100%;object-fit:cover;object-position:0 50%;clip-path:circle(48% at center)}
+.mv-orbit-center span,.mv-orbit-center b{display:none}
+#detail.mv-ready .mv-orbit-ring .mv-tablist [data-role-index]{position:absolute;transform:translate(-50%,-50%);padding:4px 8px;background:#f0eeea;color:#444;border:0;font:600 11px Arial,sans-serif;white-space:nowrap;transition:color .2s;font-weight:600}
+#detail.mv-ready .mv-orbit-ring .mv-tablist [data-role-index]:nth-child(1){top:7%;left:50%}#detail.mv-ready .mv-orbit-ring .mv-tablist [data-role-index]:nth-child(2){top:77%;left:6%}#detail.mv-ready .mv-orbit-ring .mv-tablist [data-role-index]:nth-child(3){top:77%;left:94%}
+#detail.mv-ready .mv-orbit-ring .mv-tablist [aria-selected=true]{color:#aa3b2e;font-weight:900}
+.mv-role-orbit .mv-char-code,.mv-role-orbit .mv-char-note,.mv-role-orbit .mv-orbit-hint{color:#514940!important}
+.mv-role-orbit .mv-char-info h4{color:#181615}.mv-role-orbit .mv-mode button{color:#1d1b1a;background:transparent;border-color:#a69b8d}.mv-role-orbit .mv-mode button[aria-pressed=true]{color:#fff;background:#26211c;border-color:#26211c}
+#detail.mv-ready .mv-role-right{background:#1e1c1a;border-radius:48% 48% 44% 44% / 38% 38% 38% 38%;padding:clamp(22px,5vw,70px);overflow:hidden;min-width:0;transition:transform .3s,opacity .3s}
+#detail.mv-ready .mv-role-right>span{color:#e6d5b7}.mv-role-right .mv-char-image{background:#f5e6ca;border:4px solid #f5e6ca;border-radius:5px}
+#detail.mv-ready .mv-role-right img,.mv-fan-track img{user-select:none;-webkit-user-drag:none}.mv-dragging .mv-role-right,.mv-dragging .mv-process-card{transition:none!important}
+.mv-process-select [data-process-index]{display:inline-grid;place-items:center;height:24px;width:24px;color:#bdb8ac;font:600 11px Arial;border-bottom:2px solid transparent}.mv-process-select [aria-pressed=true]{color:#f6deb0;border-color:#f6deb0}
+.mv-process-card .mv-process-nav{justify-content:flex-end;gap:12px}.mv-process-card .mv-process-nav:before{content:"按住左右拖动";color:#75674d;font-size:11px;margin-right:auto}
+@media(max-width:800px){.mv-rot-wrap{width:80%;margin-bottom:-38px}.mv-rotation-demo .mv-rot-gallery{padding:18vh 0 24vh}.mv-rot-mark-inner{top:calc(50vh - 25px)}#detail.mv-ready .mv-fan-track{height:clamp(220px,70vw,380px)}#detail.mv-ready .mv-role-orbit{min-height:390px}#detail.mv-ready .mv-role-right{border-radius:40% / 28%;padding:35px 22px}}
+@media(prefers-reduced-motion:reduce){.mv-rot-item{transform:none!important}.mv-rot-mark{display:none}.mv-rot-wrap{margin-bottom:10px}}
+
+.mv-orbit-center .mv-cast-portrait{max-width:none!important;width:300%;height:auto;left:0;top:0;object-fit:contain;object-position:left top;clip-path:none;pointer-events:none}
