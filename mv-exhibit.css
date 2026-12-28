@@ -80,3 +80,60 @@
 .mv-orbit-center .mv-cast-portrait{max-width:none!important;width:300%;height:auto;left:0;top:0;object-fit:contain;object-position:left top;clip-path:none;pointer-events:none}
 
 #detail.mv-ready .mv-role-right{align-items:center}#detail.mv-ready .mv-role-right>span{align-self:center;text-align:center}#detail.mv-ready .mv-role-right .mv-char-image{width:90%;max-width:100%;flex-shrink:0}@media(max-width:800px){#detail.mv-ready .mv-role-right .mv-char-image{width:96%}}
+
+/* Reference layout: rectangular rotating portrait, oval ticker, radial cards and framed workflow. */
+#detail.mv-ready .mv-character-stage{grid-template-columns:minmax(0,41fr) minmax(0,59fr);gap:20px;min-height:clamp(480px,48vw,680px)}
+#detail.mv-ready .mv-role-orbit{background:#633bfa;border-radius:18px;color:white;padding:32px 24px 24px;justify-content:space-between;min-height:0;position:relative;isolation:isolate}
+#detail.mv-ready .mv-orbit-title{color:white;align-self:flex-start;font-size:12px;text-align:left;z-index:2}
+#detail.mv-ready .mv-role-orbit .mv-orbit-ring{width:100%;height:100%;min-height:0;flex:1;aspect-ratio:auto;border-radius:0;margin:12px 0;background:none;position:relative;display:grid;place-items:center}
+#detail.mv-ready .mv-role-orbit .mv-orbit-ring:before{inset:auto;width:min(95%,420px);aspect-ratio:1;border-radius:50%;background:repeating-conic-gradient(from -90deg,#ffffffb0 0deg .85deg,transparent 1deg 6deg);mask:radial-gradient(circle,transparent 67%,#000 68%,#000 70%,transparent 71%);z-index:2;pointer-events:none}
+#detail.mv-ready .mv-orbit-center{width:76%;height:100%;min-height:200px;background:transparent;border-radius:0;overflow:hidden;display:grid;place-items:center;position:relative}
+#detail.mv-ready .mv-orbit-center .mv-cast-portrait,#detail.mv-ready .mv-orbit-center .mv-cast-wipe{position:absolute!important;width:100%!important;height:100%!important;max-width:100%!important;left:0;top:0;object-fit:contain;object-position:center;clip-path:none;pointer-events:auto;user-select:none;-webkit-user-drag:none;cursor:zoom-in}
+#detail.mv-ready .mv-orbit-center .mv-cast-wipe{pointer-events:none;z-index:1}
+#detail.mv-ready .mv-role-orbit .mv-tablist{display:none!important}
+#detail.mv-ready .mv-role-orbit .mv-orbit-hint{color:#fff!important;position:relative;font:11px Arial;letter-spacing:.12em;margin:12px 0 0}
+#detail.mv-ready .mv-role-right{background:#201e1d;border-radius:50% / 48%;padding:clamp(22px,4vw,65px) clamp(26px,5vw,85px);display:flex;justify-content:space-between;align-items:center;position:relative;min-width:0;gap:24px;overflow:hidden}
+#detail.mv-ready .mv-role-right>span{text-align:center;font:600 12px/1.4 Arial;color:#a3ff58;letter-spacing:.04em}
+#detail.mv-ready .mv-role-card{background:#a3ff58;border-radius:5px;padding:6px;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.2fr);align-items:center;gap:8px;width:100%;max-width:720px;color:#201e1d;min-height:160px}
+#detail.mv-ready .mv-role-card-copy{padding:clamp(7px,1vw,20px);min-width:0;display:flex;flex-direction:column;gap:12px}
+#detail.mv-ready .mv-role-card-copy>small{align-self:flex-start;background:#201e1d;color:#a3ff58;font:600 10px Arial;padding:3px 6px;border-radius:3px}
+#detail.mv-ready .mv-role-card .mv-char-code{color:#252520;font-size:10px;letter-spacing:.08em;margin:0}
+#detail.mv-ready .mv-role-card h4{font:500 clamp(23px,3.3vw,47px)/1.1 Arial,sans-serif;letter-spacing:-.05em;margin:6px 0 10px;color:#201e1d}
+#detail.mv-ready .mv-role-card .mv-char-note{font-size:12px;line-height:1.5;color:#292a21;margin:0}
+#detail.mv-ready .mv-role-card .mv-mode{gap:5px;margin:12px 0 0}
+#detail.mv-ready .mv-role-card .mv-mode button{padding:5px 7px;border-color:#201e1d;background:transparent;color:#201e1d;white-space:nowrap;font-size:10px}
+#detail.mv-ready .mv-role-card .mv-mode button[aria-pressed=true]{background:#201e1d;color:#a3ff58}
+#detail.mv-ready .mv-role-card .mv-char-image{width:100%;max-width:none;border:0;background:white;border-radius:4px;overflow:hidden;align-self:stretch;display:grid;place-items:center}
+#detail.mv-ready .mv-role-card .mv-char-image img{min-height:0;width:100%;height:auto;max-height:380px;object-fit:contain}
+#detail.mv-ready .mv-role-bottom{color:#a3ff58;text-align:center;font-size:11px;letter-spacing:.06em}
+#detail.mv-ready .mv-role-rail,#detail.mv-ready .mv-process-rail{position:absolute;right:4%;top:50%;transform:translateY(-50%);display:grid;gap:11px;pointer-events:none}
+#detail.mv-ready .mv-role-rail i,#detail.mv-ready .mv-process-rail i{width:9px;height:1px;background:#a19d99;justify-self:center}
+#detail.mv-ready .mv-role-rail i.is-active{width:16px;background:#a3ff58}
+#detail.mv-ready .mv-process-rail i.is-active{width:16px;background:#633bfa}
+#detail.mv-ready .mv-shot-bar{background:#201e1d;border-radius:0;margin-top:0}
+#detail.mv-ready .mv-shot-bar:before{width:80%;border-color:#696668}
+#detail.mv-ready .mv-fan-track button{border-color:#201e1d;background:#e5e5e5}
+#detail.mv-ready .mv-fan-track button.active{border-color:#a3ff58;background:#a3ff58;color:#201e1d}
+#detail.mv-ready .mv-fan-track button:not(.active){filter:brightness(.55)}
+#detail.mv-ready .mv-fan-label{background:#201e1d;color:#fff;padding:14px 5%;position:relative;text-align:center;justify-content:center;gap:18px}
+#detail.mv-ready .mv-fan-label span{background:#3b3736;border-radius:50%;padding:17px 12px;font-size:10px;letter-spacing:0}
+#detail.mv-ready .mv-process-layout{grid-template-columns:minmax(0,34fr) minmax(0,66fr);gap:20px;min-height:clamp(440px,44vw,640px)}
+#detail.mv-ready .mv-process-orbit{border-radius:50% / 39%;min-height:0;background:#201e1d}
+#detail.mv-ready .mv-process-orbit small{color:#a3ff58}
+#detail.mv-ready .mv-process-ring{width:75%;max-width:330px;background:repeating-conic-gradient(#e7e7e7 0deg .8deg,transparent 1deg 6deg)}
+#detail.mv-ready .mv-process-ring:before{inset:10px;background:#201e1d;border:1px solid #423e3e}
+#detail.mv-ready .mv-process-ring b{color:#a3ff58}
+#detail.mv-ready .mv-process-select [aria-pressed=true]{color:#a3ff58;border-color:#a3ff58}
+#detail.mv-ready .mv-process-frame{display:grid;place-items:center;position:relative;background:#e9e9e9;border-radius:18px;padding:clamp(28px,7vw,105px) clamp(35px,6vw,100px);min-width:0;overflow:hidden}
+#detail.mv-ready .mv-process-card{background:#633bfa;color:#fff;border-radius:18px;min-height:0;width:100%;padding:clamp(30px,4vw,65px);transform-origin:center}
+#detail.mv-ready .mv-process-card small,#detail.mv-ready .mv-process-nav span,#detail.mv-ready .mv-process-card .mv-process-nav:before{color:#fff}
+#detail.mv-ready .mv-process-card h4{font-weight:500;letter-spacing:-.04em;color:#fff}
+#detail.mv-ready .mv-process-card p{font-size:clamp(14px,1.65vw,22px);color:#fff;line-height:1.5}
+#detail.mv-ready .mv-monitor{background:#f2f2f2;border-radius:0}
+#detail.mv-ready .mv-monitor-circle{background:#e7e7e7}
+@media(max-width:800px){#detail.mv-ready .mv-character-stage,#detail.mv-ready .mv-process-layout{grid-template-columns:1fr;min-height:0;gap:12px}#detail.mv-ready .mv-role-orbit{min-height:450px!important;height:110vw;max-height:560px;padding:20px}#detail.mv-ready .mv-role-right{padding:32px 27px;min-height:260px;border-radius:40% / 34%;gap:18px}#detail.mv-ready .mv-role-card{grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr);gap:4px}#detail.mv-ready .mv-role-card-copy{padding:7px;gap:5px}#detail.mv-ready .mv-role-card .mv-char-note{font-size:10px}#detail.mv-ready .mv-role-card .mv-mode button{font-size:9px;padding:4px}#detail.mv-ready .mv-role-rail{right:3%}#detail.mv-ready .mv-process-orbit{min-height:310px}#detail.mv-ready .mv-process-ring{width:50%;max-width:180px}#detail.mv-ready .mv-process-frame{padding:28px 34px}#detail.mv-ready .mv-process-card{padding:25px}#detail.mv-ready .mv-fan-label span{padding:12px 9px}}
+
+#detail.mv-ready .mv-opera-name{display:block;font:500 clamp(30px,4vw,60px)/1.1 Arial,sans-serif;letter-spacing:-.04em;margin-top:8px}
+#detail.mv-ready .mv-role-orbit .mv-orbit-ring{height:auto;min-height:0}
+#detail.mv-ready .mv-process-ring:after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(#a3ff58 var(--progress),transparent 0);mask:radial-gradient(circle,transparent 66%,#000 67%,#000 70%,transparent 71%);pointer-events:none}
+@media(max-width:800px){#detail.mv-ready .mv-role-orbit{height:108vw;min-height:400px!important;max-height:520px}#detail.mv-ready .mv-opera-name{font-size:32px}#detail.mv-ready .mv-role-orbit .mv-orbit-hint{margin-top:6px}}
