@@ -61,7 +61,7 @@
     "projectType": "UE5 场景设计",
     "coverName": "灯火鱼乡",
     "bookIntro": "徽州鱼灯主题的 UE5 节庆夜景与漫游展示。",
-    "creditShort": "场景整合、鱼灯资产、灯光特效与镜头拍摄",
+    "creditShort": "UE5 地编 · 鱼灯资产 · 夜景灯光与特效 · 漫游镜头",
     "caseIntro": "以徽州鱼灯为主题，在 UE5 中完成古桥、水巷与节庆夜景的场景整合、灯光和漫游镜头。"
   },
   {
@@ -153,7 +153,7 @@
     "projectType": "AIGC 音乐短片",
     "coverName": "旧序生芒",
     "bookIntro": "京剧《卖水》与成都街景结合的团队 MV。",
-    "creditShort": "小组导演 · 视觉风格 · AIGC 分镜",
+    "creditShort": "小组导演 · AI 视觉风格统一 · AIGC 分镜生成",
     "caseIntro": "以京剧《卖水》为原型，融合复古朋克报刊拼贴和成都生活场景，完成一部团队音乐短片。"
   },
   {
@@ -311,7 +311,7 @@
     "projectType": "APP 界面与交互设计",
     "coverName": "同跃 TONGYUE",
     "bookIntro": "面向残障人士的运动社交 APP 原型。",
-    "creditShort": "用户调研 · 低保真与高保真界面",
+    "creditShort": "即时设计 · UX 五要素分析 · 10张低保真 + 10张高保真",
     "caseIntro": "面向残障群体，设计涵盖运动康复、社群连接和无障碍场馆信息的运动社交 APP，并制作交互原型。"
   },
   {
@@ -408,7 +408,7 @@
     "projectType": "数据可视化网页",
     "coverName": "礼序千年",
     "bookIntro": "中国古代五礼的交互式数字展览。",
-    "creditShort": "五礼调研 · 军礼与凶礼网页、信息架构",
+    "creditShort": "军礼/凶礼信息架构 · 关系图谱与旭日图 · 交互网页制作",
     "caseIntro": "将中国古代五礼转化为可探索的网页和数据图表，重点展示由我负责的军礼与凶礼专题。"
   },
   {
@@ -465,7 +465,7 @@
     "projectType": "三维场景与网页交互",
     "coverName": "精灵小屋",
     "bookIntro": "AI 辅助三维童话场景与 WebGL 水晶球。",
-    "creditShort": "概念与资产设计 · 场景整合 · 交互构思",
+    "creditShort": "GPT/Tripo 资产流程 · Blender/UE5 场景整合 · WebGL 交互构思（Codex 协作）",
     "caseIntro": "以 AI 辅助概念和模型生成、UE5 场景整合为基础，制作可切换季节与光照的 WebGL 水晶球体验。"
   },
   {
@@ -509,7 +509,7 @@
     "projectType": "三维硬表面建模",
     "coverName": "工业磨床",
     "bookIntro": "工业设备道具建模、材质与多角度渲染。",
-    "creditShort": "Maya 建模 · PT 材质 · 渲染展板",
+    "creditShort": "Maya 硬表面拓扑 · Substance 3D Painter 磨损材质 · 八猴渲染",
     "caseIntro": "以工业磨床为对象，独立完成机械结构建模、金属及磨损材质制作、渲染和成果展板。"
   },
   {
@@ -734,7 +734,7 @@
     "projectType": "AI / C4D 广告创意",
     "coverName": "品牌广告创意",
     "bookIntro": "豪氏面包与超能品牌的两支产品广告。",
-    "creditShort": "广告创意 · AI 影像 · 产品建模与剪辑",
+    "creditShort": "AIGC 广告镜头 · C4D/Octane 产品建模、材质和渲染 · 剪辑",
     "caseIntro": "两支产品广告创意，结合 AI 影像生成与 C4D / Octane 产品建模、灯光渲染及视频剪辑，展示不同品牌的视觉表达。"
   },
   {
@@ -786,7 +786,7 @@
     "projectType": "视频剪辑",
     "coverName": "F1 与核工程",
     "bookIntro": "F1 赛车与核工程主题的两支个人剪辑。",
-    "creditShort": "Premiere Pro · 素材筛选与节奏剪辑",
+    "creditShort": "Premiere Pro · 素材筛选 · 镜头编排与节奏剪辑",
     "caseIntro": "使用 Premiere Pro 独立完成 F1 赛车与核工程主题短片的素材筛选、镜头编排及节奏剪辑；原始影像为非本人拍摄素材。"
   },
   {
@@ -854,7 +854,7 @@
     "projectType": "AI 辅助插画设计",
     "coverName": "蜀韵匠心 · 熊猫非遗",
     "bookIntro": "以熊猫角色串联非遗文化的系列插画。",
-    "creditShort": "角色构思 · 素材调研 · AI 辅助拼贴",
+    "creditShort": "AI 参考图拼贴 · 熊猫角色一致性 · 非遗元素视觉转化",
     "caseIntro": "以熊猫为统一角色，融合戏曲、竹编、茶文化等非遗主题，通过参考素材、拼贴构思及 AI 辅助生成完成系列插画。"
   },
   {
@@ -919,7 +919,7 @@
     "projectType": "UE5 角色动画短片",
     "coverName": "重生之我不再看快手",
     "bookIntro": "风格化团队短片中的角色动画制作。",
-    "creditShort": "角色设计 · 骨骼绑定 · 动捕与 UE5 动画",
+    "creditShort": "Tripo 模型 · Blender 骨骼绑定 · AI 动捕 · UE5 动作重定向",
     "caseIntro": "团队风格化短片，个人负责角色设计、AI 辅助模型、Blender 骨骼绑定、AI 视频动作捕捉与 UE5 动画导入。"
   },
   {
@@ -972,7 +972,7 @@
     "projectType": "AE 动效设计",
     "coverName": "动态视觉练习",
     "bookIntro": "After Effects 图形与角色运动练习集。",
-    "creditShort": "个人独立完成 · 未使用 AI",
+    "creditShort": "AE 关键帧 · 图形运动 · 摄像机与角色走路动画（无 AI）",
     "caseIntro": "三段个人 After Effects 课程动效练习，展示图形动画、关键帧、摄像机运动与角色走路动画的基础能力。"
   }
 ]

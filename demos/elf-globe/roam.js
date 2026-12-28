@@ -4,13 +4,30 @@ window.createElfRoam=function(api){
   const {Vector3,Group,Box3,Raycaster,Mesh,OctahedronGeometry,MeshBasicMaterial}=T;
   const $=id=>document.getElementById(id), btn=$('roam-enter'), hud=$('roam-hud'), count=$('roam-count'), collect=$('roam-collect'), message=$('roam-message');
   const desktopGate=matchMedia('(max-width:800px), (pointer:coarse)'),mobileOnly=()=>!!window.ELF_MOBILE||desktopGate.matches,coarse=matchMedia('(pointer:coarse)').matches, clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-  let active=false,elf=null,avatar=null,clone=null,terrain=null,markers=[],found=0,viewYaw=0,viewPitch=.26,viewDist=1.02,drag=null,keys=new Set(),touchKeys=new Set(),walkPhase=0,lastHeight=-1.31,targetHeight=-1.31,groundTimer=0,readyTimer=0,camReady=false,noticeUntil=0,originalGlass=true,lastFrame=0;
+  let active=false,elf=null,avatar=null,clone=null,terrain=null,markers=[],found=0,viewYaw=0,viewPitch=.06,viewDist=1.04,drag=null,keys=new Set(),touchKeys=new Set(),walkPhase=0,lastHeight=-1.31,targetHeight=-1.31,groundTimer=0,readyTimer=0,camReady=false,noticeUntil=0,originalGlass=true,lastFrame=0;
   const pos=new Vector3(),camPos=new Vector3(),look=new Vector3(),candidate=new Vector3(),forward=new Vector3(),right=new Vector3(),move=new Vector3(),origin=new Vector3(),down=new Vector3(0,-1,0),camTarget=new Vector3(),ray=new Raycaster();
   const starPoints=[[-.32,.60],[.98,.50],[.02,1.20]];
-  // Footprints are constrained to the existing cottage grounds, not the outer wooden base.
-  const obstacles=[ [.06,-.18,.38,.36],[-.62,-.53,.36,.31],[.92,-.20,.27,.30],[-.80,-.04,.39,.37],[-.60,.10,.22,.24],[.56,-.43,.29,.32],[.38,-.09,.12,.13] ];
+  const avatarScale=.56,bodyRadius=.075,playerHeight=.244,walkSolids=[],collisionRay=new Raycaster(),collisionOrigin=new Vector3(),collisionDirection=new Vector3();
+  // Check physical clearance against only the actual original architecture meshes, not blanket circular
+  // footprints covering doors and arch openings. The wooden rim remains outside the walkable grounds.
   const current=()=>new Set([...keys,...touchKeys]);
-  const isFree=(x,z)=>Math.hypot(x,z)<1.43&&!obstacles.some(([cx,cz,rx,rz])=>((x-cx)/(rx+.09))**2+((z-cz)/(rz+.09))**2<1);
+  const isFree=(x,z)=>Math.hypot(x,z)<1.43;
+  function canMove(x,z){
+    if(!isFree(x,z))return false;
+    const dx=x-pos.x,dz=z-pos.z,len=Math.hypot(dx,dz);if(len<1e-6)return false;
+    const bodyY=Math.max(lastHeight,targetHeight),far=len+bodyRadius,ux=dx/len,uz=dz/len;
+    const pad=bodyRadius+.015,minX=Math.min(pos.x,x)-pad,maxX=Math.max(pos.x,x)+pad,minZ=Math.min(pos.z,z)-pad,maxZ=Math.max(pos.z,z)+pad;
+    const nearby=walkSolids.filter(({box})=>box.max.x>=minX&&box.min.x<=maxX&&box.max.z>=minZ&&box.min.z<=maxZ&&box.max.y>=bodyY+.045&&box.min.y<=bodyY+playerHeight);
+    if(!nearby.length)return true;
+    const objs=nearby.map(({object})=>object);collisionDirection.set(ux,0,uz);collisionRay.near=0;collisionRay.far=far;
+    // Three height probes through the body plus two shoulder probes: narrow real openings can be used.
+    for(const [lateral,height] of [[0,.055],[0,.135],[0,.225],[-.057,.135],[.057,.135]]){
+      collisionOrigin.set(pos.x+uz*lateral,bodyY+height,pos.z-ux*lateral);
+      collisionRay.set(collisionOrigin,collisionDirection);
+      if(collisionRay.intersectObjects(objs,true).length)return false;
+    }
+    return true;
+  }
   function heightAt(x,z){
     if(!terrain)return floorY-.07;
     origin.set(x,.3,z);ray.set(origin,down);ray.near=0;ray.far=2.2;
@@ -52,11 +69,11 @@ function refineExplorerMesh(root){
   function buildAvatar(){
     if(avatar)return;
     ball.updateMatrixWorld(true);
-    interior.traverse(o=>{if(!terrain&&(/^(12_)/.test(o.name||'')||o.name==='tripo_node_01a2a298'))terrain=o});
+    interior.traverse(o=>{if(!terrain&&(/^(12_)/.test(o.name||'')||o.name==='tripo_node_01a2a298'))terrain=o;if(/^(01_|02_|04_|10_|11_|19_|18A_|07_|09_)/.test(o.name||''))walkSolids.push({object:o,box:new Box3().setFromObject(o)});});
     const bounds=new Box3().setFromObject(elf),center=bounds.getCenter(new Vector3());
     const foot=new Vector3(center.x,bounds.min.y,center.z);
     avatar=new Group();avatar.name='OriginalFlowerBudElf_Explorer';ball.add(avatar);
-    avatar.position.copy(foot);clone=elf.clone(true);refineExplorerMesh(clone);clone.name='ExplorerMesh';elf.parent.add(clone);ball.updateMatrixWorld(true);avatar.attach(clone);
+    avatar.position.copy(foot);clone=elf.clone(true);refineExplorerMesh(clone);clone.name='ExplorerMesh';elf.parent.add(clone);ball.updateMatrixWorld(true);avatar.attach(clone);avatar.scale.setScalar(avatarScale);avatar.updateMatrixWorld(true);const fitted=new Box3().setFromObject(avatar).getSize(new Vector3());app.dataset.elfScale=avatarScale.toFixed(2);app.dataset.elfHeight=fitted.y.toFixed(3);app.dataset.elfWidth=Math.max(fitted.x,fitted.z).toFixed(3);
     for(const [x,z] of starPoints){
       const m=new Group(),size=.048;
       const gem=new Mesh(new OctahedronGeometry(size,0),new MeshBasicMaterial({color:0xffcf66}));
@@ -78,11 +95,11 @@ function refineExplorerMesh(root){
     avatar.position.copy(pos);avatar.rotation.set(0,Math.PI,0);avatar.visible=true;elf.visible=false;glass.visible=false;api.particleMode(true);
     found=0;for(const {m} of markers)m.visible=true;markers.forEach(s=>s.collected=false);
     count.textContent='0 / 3';collect.disabled=true;collect.textContent='拾取星光';
-    clearInput();viewYaw=0;viewPitch=.26;viewDist=1.02;walkPhase=0;lastFrame=performance.now();groundTimer=0;camReady=false;active=true;label();
+    clearInput();viewYaw=0;viewPitch=.06;viewDist=1.04;walkPhase=0;lastFrame=performance.now();groundTimer=0;camReady=false;active=true;label();
     $('orbit').classList.remove('active');$('orbit').setAttribute('aria-pressed','false');
     camera.fov=coarse?67:61;camera.near=.018;camera.updateProjectionMatrix();
     stage.tabIndex=0;stage.focus({preventScroll:true});writePosition();
-    say('沿着小径，寻找散落的三颗星光。',2400);$('hint').textContent=coarse?'方向键移动 / 拖动看四周 / 靠近星光拾取':'WASD / 方向键移动 · 拖动视角 · E 拾取 · Esc 退出';
+    say('沿着小径，寻找散落的三颗星光。',2400);$('hint').textContent=coarse?'方向键移动 / 拖动看四周 / 靠近星光拾取':'WASD / 方向键移动 · 鼠标拖动：上下左右观察 · 滚轮：拉近/拉远 · E 拾取 · Esc 退出';
   }
   function exit(){
     if(!active)return;
@@ -106,10 +123,10 @@ function refineExplorerMesh(root){
     if(!active||e.button!==0)return;drag={id:e.pointerId,x:e.clientX,y:e.clientY};stage.setPointerCapture(e.pointerId);
   }
   function pointerMove(e){
-    if(!active||!drag||drag.id!==e.pointerId)return;viewYaw-=(e.clientX-drag.x)*.0055;viewPitch=clamp(viewPitch+(e.clientY-drag.y)*.0035,-.02,.68);drag.x=e.clientX;drag.y=e.clientY;
+    if(!active||!drag||drag.id!==e.pointerId)return;viewYaw-=(e.clientX-drag.x)*.0055;viewPitch=clamp(viewPitch-(e.clientY-drag.y)*.005,-.66,1.05);drag.x=e.clientX;drag.y=e.clientY;
   }
   function pointerEnd(e){if(!drag||drag.id!==e.pointerId)return;drag=null;if(stage.hasPointerCapture(e.pointerId))stage.releasePointerCapture(e.pointerId);}
-  function wheel(e){if(active)viewDist=clamp(viewDist+e.deltaY*.001,.62,1.25);}
+  function wheel(e){if(active)viewDist=clamp(viewDist+e.deltaY*.0019,.48,2.70);}
   for(const ev of ['pointerdown','pointermove','pointerup','pointercancel'])stage.addEventListener(ev,ev==='pointerdown'?pointerDown:ev==='pointermove'?pointerMove:pointerEnd);
   stage.addEventListener('wheel',wheel,{passive:true});
   const map={'w':'up','arrowup':'up','s':'down','arrowdown':'down','a':'left','arrowleft':'left','d':'right','arrowright':'right'};
@@ -132,20 +149,26 @@ function refineExplorerMesh(root){
     let moving=false;
     if(move.lengthSq()>.01){
       move.normalize();const speed=.455;candidate.copy(pos).addScaledVector(move,speed*dt);
-      if(isFree(candidate.x,candidate.z)){pos.x=candidate.x;pos.z=candidate.z;moving=true;}
-      else {if(isFree(candidate.x,pos.z)){pos.x=candidate.x;moving=true;}if(isFree(pos.x,candidate.z)){pos.z=candidate.z;moving=true;}}
+      if(canMove(candidate.x,candidate.z)){pos.x=candidate.x;pos.z=candidate.z;moving=true;}
+      else {if(canMove(candidate.x,pos.z)){pos.x=candidate.x;moving=true;}if(canMove(pos.x,candidate.z)){pos.z=candidate.z;moving=true;}}
       if(moving){walkPhase+=dt*15;const heading=Math.atan2(move.x,move.z),angle=Math.atan2(Math.sin(heading-avatar.rotation.y),Math.cos(heading-avatar.rotation.y));avatar.rotation.y+=angle*Math.min(1,dt*14);}
       groundTimer-=dt;if(groundTimer<=0){targetHeight=heightAt(pos.x,pos.z);groundTimer=.065;}writePosition();
     }
     lastHeight+=(targetHeight-lastHeight)*Math.min(1,dt*11);
     avatar.position.set(pos.x,lastHeight+(moving?.015*Math.abs(Math.sin(walkPhase)):.003*Math.sin(performance.now()*.002)),pos.z);
-    // Behind the actual moving model; drag rotates the observation angle independently.
-    const dist=viewDist*(coarse?1.15:1);
-    camTarget.set(pos.x+Math.sin(viewYaw)*dist,lastHeight+.57+viewPitch*.63,pos.z+Math.cos(viewYaw)*dist);
-    look.set(pos.x-Math.sin(viewYaw)*.28,lastHeight+.39-viewPitch*.17,pos.z-Math.cos(viewYaw)*.28);
+    // Natural third-person look: mouse up aims toward roofs and towers, mouse down aims toward
+    // the grounds; yaw stays independent of the walking direction. Far scroll reveals the wider village.
+    const dist=viewDist*(coarse?1.15:1),horizontal=dist*Math.cos(viewPitch*.48);
+    const centerY=lastHeight+playerHeight*.72;
+    const cameraY=Math.max(lastHeight+.075,centerY+.34-Math.sin(viewPitch)*.64*dist);
+    const gazeY=clamp(centerY+.13+Math.tan(viewPitch)*.76*dist,lastHeight+.035,lastHeight+2.08);
+    const lead=.22+Math.min(.30,dist*.18);
+    camTarget.set(pos.x+Math.sin(viewYaw)*horizontal,cameraY,pos.z+Math.cos(viewYaw)*horizontal);
+    look.set(pos.x-Math.sin(viewYaw)*lead,gazeY,pos.z-Math.cos(viewYaw)*lead);
     if(!camReady){camPos.copy(camTarget);camReady=true;}else camPos.lerp(camTarget,Math.min(1,dt*7));
     camera.position.copy(camPos);camera.lookAt(look);
-    for(const {m,baseY,collected} of markers)if(!collected){m.rotation.y+=dt*1.45;m.position.y=baseY+Math.sin(performance.now()*.003+m.position.x*3)*.025;}
+    app.dataset.roamPitch=viewPitch.toFixed(3);app.dataset.roamYaw=viewYaw.toFixed(3);app.dataset.roamDistance=viewDist.toFixed(3);
+    for(const {m,baseY,collected} of markers)if(!collected){m.rotation.y+=dt*1.45;m.position.y=baseY+Math.sin(performance.now()*.003+m.position.x*3)*.025;const nearCam=m.position.distanceTo(camera.position);m.scale.setScalar(clamp(nearCam/.75,.12,1));m.visible=nearCam>.075;}
     const {best,len}=nearest();const cue=$('roam-near-hint');cue.hidden=!(best&&len<=.24);if(!cue.hidden){camera.updateMatrixWorld(true);const pt=best.m.getWorldPosition(new Vector3());pt.y+=.09;pt.project(camera);if(pt.z>1||pt.z< -1){cue.hidden=true}else{cue.style.left=clamp((pt.x*.5+.5)*stage.clientWidth,75,stage.clientWidth-75)+'px';cue.style.top=clamp((-pt.y*.5+.5)*stage.clientHeight,100,stage.clientHeight-110)+'px';}}collect.disabled=!!best&&len>.24;collect.textContent=found===3?'星光已点亮':'拾取星光';
     if(performance.now()>noticeUntil)message.textContent=found===3?'星光集齐 · 可继续自由参观':len<.24?'星光就在身边 · 轻触拾取':'星光 '+found+'/3 · 沿小径靠近金色星光';
     return true;
