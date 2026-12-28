@@ -88,7 +88,7 @@ function refineExplorerMesh(root){
     if(!active)return;
     clearInput();active=false;avatar.visible=false;elf.visible=true;glass.visible=originalGlass;api.particleMode(false);markers.forEach(s=>s.m.visible=false);
     camera.fov=39;camera.near=.05;camera.updateProjectionMatrix();api.upright();api.restore();$('orbit').setAttribute('aria-pressed','true');
-    if(coarse)$('hint').textContent='手指慢拖：旋转观察 / 上下拖动：翻转 / 快速滑动：摇晃 / 轻点：涟漪';
+    if(coarse)$('hint').textContent='左右慢拖：水平旋转 / 快速左右滑动：扬起花瓣或雪花 / 轻点：涟漪';
     stage.removeAttribute('tabindex');label();btn.focus({preventScroll:true});
   }
   function nearest(){
