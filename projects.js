@@ -140,7 +140,7 @@ window.PROJECTS=[
     ],
     "videos": [
       [
-        "mv/film.mp4",
+        "mv/film.mp4?v=mv1226v2",
         "《旧序生芒》 · 团队完整 MV（02:41）",
         "mv/cover.jpg"
       ]

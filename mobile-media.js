@@ -4,7 +4,7 @@ const abs=s=>new URL(s,location.href);const key=s=>{try{let x=abs(s);return deco
 const actions=new WeakMap();function bind(v){if(v.classList.contains('ritual-loop'))return;
 v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.setAttribute('x5-playsinline','');v.controls=true;
 const raw=v.getAttribute('src');if(!raw)return;
-const k=key(raw);if(mobile.has(k)){v.src='assets/mobile-video/'+k+'?v=1';}
+const k=key(raw);if(mobile.has(k)){const next='assets/mobile-video/'+k+'?v='+(k==='mv/film.mp4'?'mv1226v2':'1');if(raw!==next)v.src=next;}
 const url=v.getAttribute('src');let box=actions.get(v);if(!box||!box.isConnected){box=document.createElement('div');box.className='mobile-video-actions';box.innerHTML='<button type="button">▶ 播放视频</button><a>直接打开视频 ↗</a><small aria-live="polite"></small>';v.insertAdjacentElement('afterend',box);actions.set(v,box);const button=box.querySelector('button'),hint=box.querySelector('small');button.addEventListener('click',()=>{hint.textContent='正在缓冲…';v.play().catch(()=>{hint.textContent='请点击右侧直接打开，或在 Safari 浏览器播放。'})});v.addEventListener('playing',()=>{hint.textContent='';button.textContent='▶ 继续播放'});v.addEventListener('waiting',()=>hint.textContent='正在缓冲…');v.addEventListener('error',()=>hint.textContent='播放暂未成功，请尝试直接打开视频。');v.addEventListener('pause',()=>{button.textContent='▶ 播放视频';});}
 box.querySelector('a').href=url;box.querySelector('a').target='_self';
 }
